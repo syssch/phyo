@@ -17,9 +17,10 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 ## Features
 
 - Embedded YouTube theater player with module playlist sidebar and previous/next episode navigation
+- Student and Teacher PDF lecture notes linked directly alongside each video module and inside the player, plus a full Course Notes directory (`MA1`, `PA1`–`PA17`)
 - Per-device study progress tracking (`localStorage`) with continue-watching shortcut and unwatched filter
-- Instant search across all lessons and modules
-- Direct shareable links to individual lessons (`#v=<videoId>`) or modules (`#m=PA2`)
+- Instant search across all lessons, modules, and PDF notes
+- Direct shareable links to individual lessons (`#v=<videoId>`), modules (`#m=PA2`), or the notes view (`#m=NOTES`)
 - Responsive desktop, tablet, and phone layouts
 
 ## Adding or Updating Playlists

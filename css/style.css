@@ -666,6 +666,30 @@ a {
   color: #6ee7b7;
 }
 
+.btn-action--note {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.38);
+  color: #bfdbfe;
+}
+
+.btn-action--note:hover {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(147, 197, 253, 0.55);
+  color: #ffffff;
+}
+
+.btn-action--teacher {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #fde68a;
+}
+
+.btn-action--teacher:hover {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(252, 211, 77, 0.55);
+  color: #ffffff;
+}
+
 .lesson-nav-bar {
   margin-top: 16px;
   padding-top: 14px;
@@ -1002,6 +1026,132 @@ a {
   color: var(--ink-primary);
 }
 
+.module-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.module-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.module-note-btn--student {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.module-note-btn--student:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: var(--accent-hover);
+}
+
+.module-note-btn--teacher {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.module-note-btn--teacher:hover {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+/* ---------- Course Notes Library (PA5–PA17 & All Notes tab) ---------- */
+
+.notes-library-section {
+  margin-top: 48px;
+}
+
+.notes-library-section.is-standalone {
+  margin-top: 0;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+.note-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-sm);
+}
+
+.note-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-card-video-link {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.note-card-video-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.note-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink-primary);
+  flex: 1;
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.note-card-actions .module-note-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
 /* ---------- Video Cards Grid ---------- */
 
 .video-grid {
@@ -1331,6 +1481,10 @@ a {
   .video-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
@@ -1404,6 +1558,15 @@ a {
   .module-header {
     padding-bottom: 12px;
     margin-bottom: 14px;
+  }
+
+  .notes-library-section {
+    margin-top: 36px;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   /* Compact horizontal episode cards on phones for effortless browsing */

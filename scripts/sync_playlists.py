@@ -133,7 +133,7 @@ def fetch_playlist(entry):
                 v["ep"] = idx
 
     total_seconds = sum(v["seconds"] for v in videos)
-    return {
+    mod_data = {
         "playlistId": pid,
         "playlistUrl": url,
         "code": code,
@@ -144,6 +144,9 @@ def fetch_playlist(entry):
         "totalSeconds": total_seconds,
         "videos": videos,
     }
+    if entry.get("notes"):
+        mod_data["notes"] = entry["notes"]
+    return mod_data
 
 
 def main():
@@ -160,7 +163,9 @@ def main():
         "instructor": cfg.get("instructor", ""),
         "school": cfg.get("school", ""),
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "notesFolderUrl": cfg.get("notesFolderUrl", ""),
         "modules": modules,
+        "extraNotes": cfg.get("extraNotes", []),
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)

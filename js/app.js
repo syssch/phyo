@@ -11,9 +11,21 @@
   const ALL_VIDEOS = [];
   const VIDEO_BY_ID = new Map();
   const MODULE_BY_CODE = new Map();
+  const EXTRA_NOTES = Array.isArray(DATA.extraNotes) ? DATA.extraNotes : [];
+  const ALL_NOTES = [];
 
   DATA.modules.forEach((mod, modIdx) => {
     MODULE_BY_CODE.set(mod.code, mod);
+    if (mod.notes && (mod.notes.student || mod.notes.teacher)) {
+      ALL_NOTES.push({
+        code: mod.code,
+        track: mod.track,
+        title: mod.title,
+        notes: mod.notes,
+        videoCount: mod.videos.length,
+        hasVideos: true,
+      });
+    }
     mod.videos.forEach((vid, epIdx) => {
       const entry = {
         ...vid,
@@ -29,6 +41,16 @@
       ALL_VIDEOS.push(entry);
       VIDEO_BY_ID.set(vid.id, entry);
     });
+  });
+
+  EXTRA_NOTES.forEach((item) => {
+    if (item.notes && (item.notes.student || item.notes.teacher)) {
+      ALL_NOTES.push({
+        ...item,
+        videoCount: 0,
+        hasVideos: false,
+      });
+    }
   });
 
   // State
@@ -62,6 +84,8 @@
     npTitle: document.getElementById('np-title'),
     btnMarkWatched: document.getElementById('btn-mark-watched'),
     btnMarkWatchedLabel: document.getElementById('btn-mark-watched-label'),
+    btnNoteStudent: document.getElementById('btn-note-student'),
+    btnNoteTeacher: document.getElementById('btn-note-teacher'),
     btnCopyLink: document.getElementById('btn-copy-link'),
     btnCopyLinkLabel: document.getElementById('btn-copy-link-label'),
     btnOpenYoutube: document.getElementById('btn-open-youtube'),
@@ -77,6 +101,7 @@
     activeFilterText: document.getElementById('active-filter-text'),
     btnClearFilters: document.getElementById('btn-clear-filters'),
     modulesContainer: document.getElementById('modules-container'),
+    notesLibrarySection: document.getElementById('notes-library-section'),
     emptyState: document.getElementById('empty-state'),
     btnEmptyReset: document.getElementById('btn-empty-reset'),
     brandHome: document.getElementById('brand-home'),
@@ -143,16 +168,46 @@
     return `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
   }
 
+  const PDF_ICON_SVG =
+    '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+    '<path d="M4 2.5h5.5L13 6v7.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" stroke-linejoin="round"/>' +
+    '<path d="M9.5 2.5V6H13" stroke-linejoin="round"/>' +
+    '</svg>';
+
+  function renderNoteButtonsHtml(notes, code, title) {
+    if (!notes) return '';
+    const btns = [];
+    if (notes.student) {
+      btns.push(
+        `<a class="module-note-btn module-note-btn--student" href="${escHtml(notes.student)}" target="_blank" rel="noopener noreferrer" title="Open ${escHtml(code)} ${escHtml(title)} — Student Notes (PDF)" aria-label="Open ${escHtml(code)} Student Notes PDF">` +
+          `${PDF_ICON_SVG}<span>Student PDF</span>` +
+          `</a>`
+      );
+    }
+    if (notes.teacher) {
+      btns.push(
+        `<a class="module-note-btn module-note-btn--teacher" href="${escHtml(notes.teacher)}" target="_blank" rel="noopener noreferrer" title="Open ${escHtml(code)} ${escHtml(title)} — Teacher Version (PDF)" aria-label="Open ${escHtml(code)} Teacher Version PDF">` +
+          `${PDF_ICON_SVG}<span>Teacher PDF</span>` +
+          `</a>`
+      );
+    }
+    return btns.join('');
+  }
+
   function renderHeroStats() {
     const totalVideos = ALL_VIDEOS.length;
     const totalModules = DATA.modules.length;
     const totalSeconds = DATA.modules.reduce((acc, m) => acc + (m.totalSeconds || 0), 0);
 
-    els.heroStats.innerHTML = [
-      `<span class="hero-stat"><strong>${totalModules}</strong> modules</span>`,
+    const stats = [
+      `<span class="hero-stat"><strong>${totalModules}</strong> video modules</span>`,
       `<span class="hero-stat"><strong>${totalVideos}</strong> lessons</span>`,
-      `<span class="hero-stat"><strong>${formatDurationTotal(totalSeconds)}</strong> total runtime</span>`,
-    ].join('');
+      `<span class="hero-stat"><strong>${formatDurationTotal(totalSeconds)}</strong> runtime</span>`,
+    ];
+    if (ALL_NOTES.length > 0) {
+      stats.push(`<span class="hero-stat"><strong>${ALL_NOTES.length}</strong> PDF note sets</span>`);
+    }
+    els.heroStats.innerHTML = stats.join('');
   }
 
   function updateProgressUI() {
@@ -196,6 +251,15 @@
       })),
     ];
 
+    if (ALL_NOTES.length > 0) {
+      tabs.push({
+        code: 'NOTES',
+        label: 'All PDF Notes',
+        shortLabel: 'Notes',
+        count: ALL_NOTES.length,
+      });
+    }
+
     els.moduleTabs.innerHTML = tabs
       .map(
         (t) => `
@@ -214,6 +278,7 @@
   }
 
   function getFilteredModules() {
+    if (activeModuleCode === 'NOTES') return [];
     const q = searchQuery.trim().toLowerCase();
     return DATA.modules
       .filter((m) => activeModuleCode === 'ALL' || m.code === activeModuleCode)
@@ -232,27 +297,115 @@
       .filter((m) => m.filteredVideos.length > 0);
   }
 
+  function getFilteredNotes() {
+    const q = searchQuery.trim().toLowerCase();
+    let pool = [];
+    if (activeModuleCode === 'NOTES') {
+      pool = ALL_NOTES;
+    } else if (activeModuleCode === 'ALL' && !unwatchedOnly) {
+      pool = EXTRA_NOTES.map((item) => ({ ...item, videoCount: 0, hasVideos: false }));
+    } else {
+      return [];
+    }
+
+    if (!q) return pool;
+    return pool.filter((item) => `${item.code} ${item.title} pdf notes`.toLowerCase().includes(q));
+  }
+
+  function renderNotesLibrary(notesList) {
+    if (!els.notesLibrarySection) return;
+    if (notesList.length === 0) {
+      els.notesLibrarySection.hidden = true;
+      els.notesLibrarySection.innerHTML = '';
+      return;
+    }
+
+    const isNotesTab = activeModuleCode === 'NOTES';
+    const heading = isNotesTab ? 'All Course Notes (PDF)' : 'More Module Notes (PA5–PA17)';
+    const subtitle = isNotesTab
+      ? 'Student and Teacher version PDF notes for every Physics Olympiad module (MA1, PA1–PA17).'
+      : 'PDF lecture notes (Student & Teacher versions) for upcoming modules without video playlists yet.';
+
+    const folderBtn = DATA.notesFolderUrl
+      ? `<a class="module-yt-btn" href="${escHtml(DATA.notesFolderUrl)}" target="_blank" rel="noopener noreferrer">
+           <span>Open Drive Folder</span>
+           <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+         </a>`
+      : '';
+
+    const cardsHtml = notesList
+      .map((item) => {
+        const trackClass = item.track === 'math' ? 'code-pill--math' : 'code-pill--physics';
+        const videoJumpHtml =
+          isNotesTab && item.hasVideos
+            ? `<button type="button" class="note-card-video-link" data-jump-module="${escHtml(item.code)}">${item.videoCount} videos →</button>`
+            : '';
+
+        return `
+        <article class="note-card">
+          <div class="note-card-top">
+            <span class="code-pill ${trackClass}">${escHtml(item.code)}</span>
+            ${videoJumpHtml}
+          </div>
+          <h3 class="note-card-title">${escHtml(item.title)}</h3>
+          <div class="note-card-actions">
+            ${renderNoteButtonsHtml(item.notes, item.code, item.title)}
+          </div>
+        </article>`;
+      })
+      .join('');
+
+    els.notesLibrarySection.className = `notes-library-section${isNotesTab ? ' is-standalone' : ''}`;
+    els.notesLibrarySection.innerHTML = `
+      <div class="module-header">
+        <div class="module-header-main">
+          <div class="module-heading-row">
+            <h2 class="module-title">${escHtml(heading)}</h2>
+          </div>
+          <p class="module-summary">${escHtml(subtitle)}</p>
+        </div>
+        <div class="module-header-meta">
+          <span class="module-stats">${notesList.length} note set${notesList.length === 1 ? '' : 's'}</span>
+          ${folderBtn}
+        </div>
+      </div>
+      <div class="notes-grid">
+        ${cardsHtml}
+      </div>`;
+    els.notesLibrarySection.hidden = false;
+  }
+
   function renderCatalog() {
     const filtered = getFilteredModules();
+    const filteredNotes = getFilteredNotes();
     const totalShown = filtered.reduce((acc, m) => acc + m.filteredVideos.length, 0);
     const hasFilter = activeModuleCode !== 'ALL' || searchQuery.trim() !== '' || unwatchedOnly;
 
-    if (hasFilter && totalShown > 0) {
+    if (hasFilter && (totalShown > 0 || filteredNotes.length > 0)) {
       const parts = [];
-      if (activeModuleCode !== 'ALL') {
+      if (activeModuleCode === 'NOTES') {
+        parts.push('All PDF Notes');
+      } else if (activeModuleCode !== 'ALL') {
         const mod = MODULE_BY_CODE.get(activeModuleCode);
         if (mod) parts.push(`${mod.code} ${mod.title}`);
       }
       if (searchQuery.trim()) parts.push(`matching "${searchQuery.trim()}"`);
-      if (unwatchedOnly) parts.push('unwatched only');
-      els.activeFilterText.textContent = `Showing ${totalShown} lesson${totalShown === 1 ? '' : 's'} (${parts.join(' · ')})`;
+      if (unwatchedOnly && activeModuleCode !== 'NOTES') parts.push('unwatched only');
+
+      const counts = [];
+      if (totalShown > 0) counts.push(`${totalShown} lesson${totalShown === 1 ? '' : 's'}`);
+      if (filteredNotes.length > 0 && (activeModuleCode === 'NOTES' || searchQuery.trim() !== '')) {
+        counts.push(`${filteredNotes.length} note set${filteredNotes.length === 1 ? '' : 's'}`);
+      }
+      els.activeFilterText.textContent = `Showing ${counts.join(' and ')} (${parts.join(' · ')})`;
       els.activeFilterBanner.hidden = false;
     } else {
       els.activeFilterBanner.hidden = true;
     }
 
-    if (filtered.length === 0) {
+    if (filtered.length === 0 && filteredNotes.length === 0) {
       els.modulesContainer.innerHTML = '';
+      renderNotesLibrary([]);
       els.emptyState.hidden = false;
       return;
     }
@@ -267,6 +420,7 @@
           watchedInMod > 0
             ? `<span class="module-progress-badge">${watchedInMod}/${mod.videos.length} watched</span>`
             : '';
+        const notesHtml = renderNoteButtonsHtml(mod.notes, mod.code, mod.title);
 
         const cardsHtml = mod.filteredVideos
           .map((v) => {
@@ -334,10 +488,13 @@
             <div class="module-header-meta">
               ${progressHtml}
               <span class="module-stats">${mod.videos.length} lessons · ${formatDurationTotal(mod.totalSeconds)}</span>
-              <a class="module-yt-btn" href="${escHtml(mod.playlistUrl)}" target="_blank" rel="noopener noreferrer">
-                <span>YouTube Playlist</span>
-                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
-              </a>
+              <div class="module-header-actions">
+                ${notesHtml}
+                <a class="module-yt-btn" href="${escHtml(mod.playlistUrl)}" target="_blank" rel="noopener noreferrer">
+                  <span>YouTube Playlist</span>
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+                </a>
+              </div>
             </div>
           </div>
           <div class="video-grid">
@@ -346,6 +503,8 @@
         </section>`;
       })
       .join('');
+
+    renderNotesLibrary(filteredNotes);
 
     // Attach thumbnail fallback handler in case maxresdefault returns 404 or placeholder
     els.modulesContainer.querySelectorAll('img.thumb-img').forEach((img) => {
@@ -439,6 +598,30 @@
     els.npTitle.textContent = entry.title;
     els.btnOpenYoutube.href = `https://www.youtube.com/watch?v=${entry.id}&list=${entry.playlistId}`;
 
+    // Module PDF notes buttons in theater bar
+    const mod = MODULE_BY_CODE.get(entry.moduleCode);
+    const modNotes = mod && mod.notes ? mod.notes : null;
+    if (els.btnNoteStudent) {
+      if (modNotes && modNotes.student) {
+        els.btnNoteStudent.href = modNotes.student;
+        els.btnNoteStudent.title = `Open ${entry.moduleCode} ${entry.moduleTitle} — Student Notes (PDF)`;
+        els.btnNoteStudent.setAttribute('aria-label', `Open ${entry.moduleCode} Student Notes PDF`);
+        els.btnNoteStudent.hidden = false;
+      } else {
+        els.btnNoteStudent.hidden = true;
+      }
+    }
+    if (els.btnNoteTeacher) {
+      if (modNotes && modNotes.teacher) {
+        els.btnNoteTeacher.href = modNotes.teacher;
+        els.btnNoteTeacher.title = `Open ${entry.moduleCode} ${entry.moduleTitle} — Teacher Version (PDF)`;
+        els.btnNoteTeacher.setAttribute('aria-label', `Open ${entry.moduleCode} Teacher Version PDF`);
+        els.btnNoteTeacher.hidden = false;
+      } else {
+        els.btnNoteTeacher.hidden = true;
+      }
+    }
+
     // Prev / Next buttons across entire course
     const prev = ALL_VIDEOS[entry.globalIndex - 1] || null;
     const next = ALL_VIDEOS[entry.globalIndex + 1] || null;
@@ -499,7 +682,11 @@
   }
 
   function setModuleFilter(code, updateHash = false) {
-    activeModuleCode = MODULE_BY_CODE.has(code) ? code : 'ALL';
+    if (code === 'NOTES' && ALL_NOTES.length > 0) {
+      activeModuleCode = 'NOTES';
+    } else {
+      activeModuleCode = MODULE_BY_CODE.has(code) ? code : 'ALL';
+    }
     renderModuleTabs();
     renderCatalog();
     if (updateHash && !activeVideoId) {
@@ -538,8 +725,11 @@
       closeTheater(false);
     }
 
-    if (mod && MODULE_BY_CODE.has(mod.toUpperCase())) {
-      setModuleFilter(mod.toUpperCase(), false);
+    if (mod) {
+      const upper = mod.toUpperCase();
+      if (upper === 'NOTES' || MODULE_BY_CODE.has(upper)) {
+        setModuleFilter(upper, false);
+      }
     }
   }
 
@@ -573,6 +763,16 @@
       openVideo(playBtn.dataset.playVideo, { autoplay: true, scroll: true, updateHash: true });
     }
   });
+
+  if (els.notesLibrarySection) {
+    els.notesLibrarySection.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump-module]');
+      if (jumpBtn) {
+        setModuleFilter(jumpBtn.dataset.jumpModule, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
 
   els.queueList.addEventListener('click', (e) => {
     const playBtn = e.target.closest('[data-play-video]');
