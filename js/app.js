@@ -1,0 +1,683 @@
+(function () {
+  'use strict';
+
+  const DATA = window.PHYO_DATA;
+  if (!DATA || !Array.isArray(DATA.modules)) return;
+
+  const STORAGE_WATCHED = 'phyo_watched_v1';
+  const STORAGE_LAST = 'phyo_last_video_v1';
+
+  // Flatten all episodes in course order for seamless prev/next navigation
+  const ALL_VIDEOS = [];
+  const VIDEO_BY_ID = new Map();
+  const MODULE_BY_CODE = new Map();
+
+  DATA.modules.forEach((mod, modIdx) => {
+    MODULE_BY_CODE.set(mod.code, mod);
+    mod.videos.forEach((vid, epIdx) => {
+      const entry = {
+        ...vid,
+        moduleCode: mod.code,
+        moduleTitle: mod.title,
+        moduleTrack: mod.track,
+        playlistId: mod.playlistId,
+        playlistUrl: mod.playlistUrl,
+        globalIndex: ALL_VIDEOS.length,
+        moduleIndex: modIdx,
+        epIndex: epIdx,
+      };
+      ALL_VIDEOS.push(entry);
+      VIDEO_BY_ID.set(vid.id, entry);
+    });
+  });
+
+  // State
+  let watchedSet = loadWatched();
+  let lastVideoId = loadLastVideo();
+  let activeVideoId = null;
+  let activeModuleCode = 'ALL';
+  let searchQuery = '';
+  let unwatchedOnly = false;
+  let copyTimer = null;
+
+  // DOM references
+  const els = {
+    heroStats: document.getElementById('hero-stats'),
+    searchInput: document.getElementById('search-input'),
+    progressCount: document.getElementById('progress-count'),
+    progressFill: document.getElementById('progress-fill'),
+    progressBarWrap: document.getElementById('progress-bar-wrap'),
+    btnResume: document.getElementById('btn-resume'),
+    btnResumeLabel: document.getElementById('btn-resume-label'),
+    btnResetProgress: document.getElementById('btn-reset-progress'),
+    moduleTabs: document.getElementById('module-tabs'),
+    btnUnwatchedOnly: document.getElementById('btn-unwatched-only'),
+    theaterSection: document.getElementById('theater-section'),
+    theaterBreadcrumb: document.getElementById('theater-breadcrumb'),
+    btnCloseTheater: document.getElementById('btn-close-theater'),
+    iframe: document.getElementById('youtube-iframe'),
+    npCode: document.getElementById('np-code'),
+    npEp: document.getElementById('np-ep'),
+    npDuration: document.getElementById('np-duration'),
+    npTitle: document.getElementById('np-title'),
+    btnMarkWatched: document.getElementById('btn-mark-watched'),
+    btnMarkWatchedLabel: document.getElementById('btn-mark-watched-label'),
+    btnCopyLink: document.getElementById('btn-copy-link'),
+    btnCopyLinkLabel: document.getElementById('btn-copy-link-label'),
+    btnOpenYoutube: document.getElementById('btn-open-youtube'),
+    btnPrevEp: document.getElementById('btn-prev-ep'),
+    prevEpName: document.getElementById('prev-ep-name'),
+    btnNextEp: document.getElementById('btn-next-ep'),
+    nextEpName: document.getElementById('next-ep-name'),
+    queueTitle: document.getElementById('queue-title'),
+    queueSubtitle: document.getElementById('queue-subtitle'),
+    queueYtLink: document.getElementById('queue-yt-link'),
+    queueList: document.getElementById('queue-list'),
+    activeFilterBanner: document.getElementById('active-filter-banner'),
+    activeFilterText: document.getElementById('active-filter-text'),
+    btnClearFilters: document.getElementById('btn-clear-filters'),
+    modulesContainer: document.getElementById('modules-container'),
+    emptyState: document.getElementById('empty-state'),
+    btnEmptyReset: document.getElementById('btn-empty-reset'),
+    brandHome: document.getElementById('brand-home'),
+  };
+
+  function loadWatched() {
+    try {
+      const raw = localStorage.getItem(STORAGE_WATCHED);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.filter((id) => VIDEO_BY_ID.has(id)) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveWatched() {
+    try {
+      localStorage.setItem(STORAGE_WATCHED, JSON.stringify([...watchedSet]));
+    } catch {
+      // ignore storage quota / private mode errors
+    }
+  }
+
+  function loadLastVideo() {
+    try {
+      const id = localStorage.getItem(STORAGE_LAST);
+      return id && VIDEO_BY_ID.has(id) ? id : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveLastVideo(id) {
+    lastVideoId = id;
+    try {
+      if (id) localStorage.setItem(STORAGE_LAST, id);
+      else localStorage.removeItem(STORAGE_LAST);
+    } catch {
+      // ignore
+    }
+  }
+
+  function formatDurationTotal(seconds) {
+    const mins = Math.round(seconds / 60);
+    if (mins < 60) return `${mins}m`;
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m ? `${h}h ${m}m` : `${h}h`;
+  }
+
+  function padEp(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function thumbUrl(videoId, quality) {
+    return `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
+  }
+
+  function renderHeroStats() {
+    const totalVideos = ALL_VIDEOS.length;
+    const totalModules = DATA.modules.length;
+    const totalSeconds = DATA.modules.reduce((acc, m) => acc + (m.totalSeconds || 0), 0);
+
+    els.heroStats.innerHTML = [
+      `<span class="hero-stat"><strong>${totalModules}</strong> modules</span>`,
+      `<span class="hero-stat"><strong>${totalVideos}</strong> lessons</span>`,
+      `<span class="hero-stat"><strong>${formatDurationTotal(totalSeconds)}</strong> total runtime</span>`,
+    ].join('');
+  }
+
+  function updateProgressUI() {
+    const total = ALL_VIDEOS.length;
+    const done = watchedSet.size;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    els.progressCount.textContent = `${done} / ${total} watched`;
+    els.progressFill.style.width = `${pct}%`;
+    els.progressBarWrap.setAttribute('aria-valuenow', String(pct));
+    els.btnResetProgress.hidden = done === 0 && !lastVideoId;
+
+    // Determine best resume target: next unwatched after last watched, or last watched, or first unwatched
+    let target = null;
+    if (lastVideoId && VIDEO_BY_ID.has(lastVideoId)) {
+      const last = VIDEO_BY_ID.get(lastVideoId);
+      if (watchedSet.has(last.id)) {
+        target = ALL_VIDEOS.slice(last.globalIndex + 1).find((v) => !watchedSet.has(v.id)) || last;
+      } else {
+        target = last;
+      }
+    } else {
+      target = ALL_VIDEOS.find((v) => !watchedSet.has(v.id)) || ALL_VIDEOS[0];
+    }
+
+    if (target) {
+      const verb = done > 0 || lastVideoId ? 'Continue' : 'Start';
+      els.btnResumeLabel.textContent = `${verb} ${target.moduleCode} ep${padEp(target.ep)}`;
+      els.btnResume.dataset.videoId = target.id;
+    }
+  }
+
+  function renderModuleTabs() {
+    const tabs = [
+      { code: 'ALL', label: 'All Modules', shortLabel: 'All', count: ALL_VIDEOS.length },
+      ...DATA.modules.map((m) => ({
+        code: m.code,
+        label: `${m.code} ${m.title.replace('Mathematics for Physics Olympiad', 'Mathematics')}`,
+        shortLabel: m.code,
+        count: m.videos.length,
+      })),
+    ];
+
+    els.moduleTabs.innerHTML = tabs
+      .map(
+        (t) => `
+      <button
+        type="button"
+        role="tab"
+        class="module-tab${activeModuleCode === t.code ? ' is-active' : ''}"
+        aria-selected="${activeModuleCode === t.code ? 'true' : 'false'}"
+        data-module-tab="${escHtml(t.code)}">
+        <span class="tab-label-full">${escHtml(t.label)}</span>
+        <span class="tab-label-short">${escHtml(t.shortLabel)}</span>
+        <span class="tab-count">${t.count}</span>
+      </button>`
+      )
+      .join('');
+  }
+
+  function getFilteredModules() {
+    const q = searchQuery.trim().toLowerCase();
+    return DATA.modules
+      .filter((m) => activeModuleCode === 'ALL' || m.code === activeModuleCode)
+      .map((mod) => {
+        const modText = `${mod.code} ${mod.title} ${mod.summary}`.toLowerCase();
+        const modMatchesQuery = q && modText.includes(q);
+        const videos = mod.videos.filter((v) => {
+          if (unwatchedOnly && watchedSet.has(v.id)) return false;
+          if (!q) return true;
+          if (modMatchesQuery) return true;
+          const haystack = `${mod.code} ep${padEp(v.ep)} ${v.title} ${v.rawTitle}`.toLowerCase();
+          return haystack.includes(q);
+        });
+        return { ...mod, filteredVideos: videos };
+      })
+      .filter((m) => m.filteredVideos.length > 0);
+  }
+
+  function renderCatalog() {
+    const filtered = getFilteredModules();
+    const totalShown = filtered.reduce((acc, m) => acc + m.filteredVideos.length, 0);
+    const hasFilter = activeModuleCode !== 'ALL' || searchQuery.trim() !== '' || unwatchedOnly;
+
+    if (hasFilter && totalShown > 0) {
+      const parts = [];
+      if (activeModuleCode !== 'ALL') {
+        const mod = MODULE_BY_CODE.get(activeModuleCode);
+        if (mod) parts.push(`${mod.code} ${mod.title}`);
+      }
+      if (searchQuery.trim()) parts.push(`matching "${searchQuery.trim()}"`);
+      if (unwatchedOnly) parts.push('unwatched only');
+      els.activeFilterText.textContent = `Showing ${totalShown} lesson${totalShown === 1 ? '' : 's'} (${parts.join(' · ')})`;
+      els.activeFilterBanner.hidden = false;
+    } else {
+      els.activeFilterBanner.hidden = true;
+    }
+
+    if (filtered.length === 0) {
+      els.modulesContainer.innerHTML = '';
+      els.emptyState.hidden = false;
+      return;
+    }
+
+    els.emptyState.hidden = true;
+
+    els.modulesContainer.innerHTML = filtered
+      .map((mod) => {
+        const watchedInMod = mod.videos.filter((v) => watchedSet.has(v.id)).length;
+        const trackClass = mod.track === 'math' ? 'code-pill--math' : 'code-pill--physics';
+        const progressHtml =
+          watchedInMod > 0
+            ? `<span class="module-progress-badge">${watchedInMod}/${mod.videos.length} watched</span>`
+            : '';
+
+        const cardsHtml = mod.filteredVideos
+          .map((v) => {
+            const isWatched = watchedSet.has(v.id);
+            const isPlaying = activeVideoId === v.id;
+            const epLabel = `EP ${padEp(v.ep)}`;
+            return `
+            <article class="video-card${isWatched ? ' is-watched' : ''}${isPlaying ? ' is-playing' : ''}" data-video-card="${v.id}">
+              <button
+                type="button"
+                class="card-watched-btn"
+                data-toggle-watched="${v.id}"
+                aria-pressed="${isWatched ? 'true' : 'false'}"
+                aria-label="${isWatched ? 'Mark as unwatched' : 'Mark as watched'}: ${escHtml(v.title)}"
+                title="${isWatched ? 'Watched (click to undo)' : 'Mark as watched'}">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M3.2 8.4l3 3 6.6-6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="video-card-trigger"
+                data-play-video="${v.id}"
+                aria-label="Watch ${escHtml(mod.code)} ${epLabel}: ${escHtml(v.title)} (${v.duration})">
+                <div class="thumb-wrap">
+                  <img
+                    class="thumb-img"
+                    src="${thumbUrl(v.id, 'maxresdefault')}"
+                    data-fallback="${thumbUrl(v.id, 'mqdefault')}"
+                    alt=""
+                    loading="lazy"
+                    width="480"
+                    height="270">
+                  <span class="thumb-ep-badge">${epLabel}</span>
+                  ${v.duration ? `<span class="thumb-dur-badge">${escHtml(v.duration)}</span>` : ''}
+                  ${isPlaying ? '<span class="thumb-playing-pill">Playing</span>' : ''}
+                  <span class="thumb-play-overlay" aria-hidden="true">
+                    <span class="thumb-play-circle">
+                      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M5 3.2l8 4.8-8 4.8V3.2z"/></svg>
+                    </span>
+                  </span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">${escHtml(v.title)}</h3>
+                  <div class="card-meta">
+                    <span class="card-meta-code">${escHtml(mod.code)} · ${epLabel}</span>
+                    ${isWatched ? '<span class="card-watched-tag">Watched</span>' : ''}
+                  </div>
+                </div>
+              </button>
+            </article>`;
+          })
+          .join('');
+
+        return `
+        <section class="module-section" id="module-${escHtml(mod.code)}">
+          <div class="module-header">
+            <div class="module-header-main">
+              <div class="module-heading-row">
+                <span class="code-pill ${trackClass}">${escHtml(mod.code)}</span>
+                <h2 class="module-title">${escHtml(mod.title)}</h2>
+              </div>
+              ${mod.summary ? `<p class="module-summary">${escHtml(mod.summary)}</p>` : ''}
+            </div>
+            <div class="module-header-meta">
+              ${progressHtml}
+              <span class="module-stats">${mod.videos.length} lessons · ${formatDurationTotal(mod.totalSeconds)}</span>
+              <a class="module-yt-btn" href="${escHtml(mod.playlistUrl)}" target="_blank" rel="noopener noreferrer">
+                <span>YouTube Playlist</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="video-grid">
+            ${cardsHtml}
+          </div>
+        </section>`;
+      })
+      .join('');
+
+    // Attach thumbnail fallback handler in case maxresdefault returns 404 or placeholder
+    els.modulesContainer.querySelectorAll('img.thumb-img').forEach((img) => {
+      img.addEventListener('error', function onErr() {
+        const fb = img.getAttribute('data-fallback');
+        if (fb && img.src !== fb) {
+          img.src = fb;
+        }
+      });
+      img.addEventListener('load', function onLoad() {
+        // YouTube returns a 120x90 grey placeholder when maxresdefault is missing
+        if (img.naturalWidth === 120 && img.naturalHeight === 90) {
+          const fb = img.getAttribute('data-fallback');
+          if (fb && img.src !== fb) img.src = fb;
+        }
+      });
+    });
+  }
+
+  function renderTheaterQueue(entry) {
+    const mod = MODULE_BY_CODE.get(entry.moduleCode);
+    if (!mod) return;
+
+    const watchedCount = mod.videos.filter((v) => watchedSet.has(v.id)).length;
+    els.queueTitle.textContent = `${mod.code} ${mod.title}`;
+    els.queueSubtitle.textContent = `${entry.epIndex + 1} / ${mod.videos.length} · ${watchedCount} watched`;
+    els.queueYtLink.href = mod.playlistUrl;
+
+    els.queueList.innerHTML = mod.videos
+      .map((v) => {
+        const isPlaying = v.id === entry.id;
+        const isWatched = watchedSet.has(v.id);
+        const icon = isPlaying ? '▶' : isWatched ? '✓' : padEp(v.ep);
+        return `
+        <li>
+          <button
+            type="button"
+            class="queue-item${isPlaying ? ' is-playing' : ''}${isWatched ? ' is-watched' : ''}"
+            data-play-video="${v.id}"
+            aria-current="${isPlaying ? 'true' : 'false'}">
+            <span class="queue-index" aria-hidden="true">${icon}</span>
+            <span class="queue-item-body">
+              <span class="queue-item-title">${escHtml(v.title)}</span>
+            </span>
+            <span class="queue-item-dur">${escHtml(v.duration)}</span>
+          </button>
+        </li>`;
+      })
+      .join('');
+
+    // Keep current episode visible in the scrollable queue
+    const activeItem = els.queueList.querySelector('.queue-item.is-playing');
+    if (activeItem) {
+      activeItem.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function updateTheaterWatchedButton() {
+    if (!activeVideoId) return;
+    const isWatched = watchedSet.has(activeVideoId);
+    els.btnMarkWatched.setAttribute('aria-pressed', isWatched ? 'true' : 'false');
+    els.btnMarkWatchedLabel.textContent = isWatched ? 'Watched' : 'Mark watched';
+  }
+
+  function openVideo(videoId, options = {}) {
+    const { autoplay = true, scroll = true, updateHash = true } = options;
+    const entry = VIDEO_BY_ID.get(videoId);
+    if (!entry) return;
+
+    activeVideoId = entry.id;
+    saveLastVideo(entry.id);
+
+    const params = new URLSearchParams({
+      rel: '0',
+      modestbranding: '1',
+      list: entry.playlistId,
+    });
+    if (autoplay) params.set('autoplay', '1');
+
+    const embedSrc = `https://www.youtube-nocookie.com/embed/${entry.id}?${params.toString()}`;
+    if (els.iframe.getAttribute('src') !== embedSrc) {
+      els.iframe.setAttribute('src', embedSrc);
+    }
+    els.iframe.setAttribute('title', `${entry.moduleCode} ep${padEp(entry.ep)} ${entry.title}`);
+
+    els.theaterBreadcrumb.innerHTML = `${escHtml(entry.moduleCode)} · <strong>${escHtml(entry.moduleTitle)}</strong>`;
+    els.npCode.textContent = entry.moduleCode;
+    els.npCode.className = `code-pill ${entry.moduleTrack === 'math' ? 'code-pill--math' : 'code-pill--physics'}`;
+    els.npEp.textContent = `EP ${padEp(entry.ep)}`;
+    els.npDuration.textContent = entry.duration || '';
+    els.npTitle.textContent = entry.title;
+    els.btnOpenYoutube.href = `https://www.youtube.com/watch?v=${entry.id}&list=${entry.playlistId}`;
+
+    // Prev / Next buttons across entire course
+    const prev = ALL_VIDEOS[entry.globalIndex - 1] || null;
+    const next = ALL_VIDEOS[entry.globalIndex + 1] || null;
+
+    els.btnPrevEp.disabled = !prev;
+    els.btnPrevEp.dataset.videoId = prev ? prev.id : '';
+    els.prevEpName.textContent = prev ? `${prev.moduleCode} ep${padEp(prev.ep)} · ${prev.title}` : 'Start of course';
+
+    els.btnNextEp.disabled = !next;
+    els.btnNextEp.dataset.videoId = next ? next.id : '';
+    els.nextEpName.textContent = next ? `${next.moduleCode} ep${padEp(next.ep)} · ${next.title}` : 'End of course';
+
+    updateTheaterWatchedButton();
+    renderTheaterQueue(entry);
+    els.theaterSection.hidden = false;
+
+    if (updateHash) {
+      const targetHash = `#v=${entry.id}`;
+      if (window.location.hash !== targetHash) {
+        history.pushState(null, '', targetHash);
+      }
+    }
+
+    document.title = `${entry.moduleCode} ep${padEp(entry.ep)} ${entry.title} · PhO`;
+    updateProgressUI();
+    renderCatalog();
+
+    if (scroll) {
+      els.theaterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function closeTheater(updateHash = true) {
+    activeVideoId = null;
+    els.iframe.setAttribute('src', '');
+    els.theaterSection.hidden = true;
+    document.title = `${DATA.siteTitle} Video Series`;
+    if (updateHash && window.location.hash.startsWith('#v=')) {
+      history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+    renderCatalog();
+  }
+
+  function toggleWatched(videoId) {
+    if (!VIDEO_BY_ID.has(videoId)) return;
+    if (watchedSet.has(videoId)) {
+      watchedSet.delete(videoId);
+    } else {
+      watchedSet.add(videoId);
+    }
+    saveWatched();
+    updateProgressUI();
+    updateTheaterWatchedButton();
+    if (activeVideoId) {
+      renderTheaterQueue(VIDEO_BY_ID.get(activeVideoId));
+    }
+    renderCatalog();
+  }
+
+  function setModuleFilter(code, updateHash = false) {
+    activeModuleCode = MODULE_BY_CODE.has(code) ? code : 'ALL';
+    renderModuleTabs();
+    renderCatalog();
+    if (updateHash && !activeVideoId) {
+      if (activeModuleCode === 'ALL') {
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } else {
+        history.replaceState(null, '', `#m=${activeModuleCode}`);
+      }
+    }
+  }
+
+  function clearAllFilters() {
+    searchQuery = '';
+    unwatchedOnly = false;
+    activeModuleCode = 'ALL';
+    els.searchInput.value = '';
+    els.btnUnwatchedOnly.setAttribute('aria-pressed', 'false');
+    renderModuleTabs();
+    renderCatalog();
+  }
+
+  function applyRouteFromLocation(isInitial) {
+    const hash = window.location.hash.replace(/^#/, '');
+    const params = new URLSearchParams(hash);
+    const vid = params.get('v');
+    const mod = params.get('m');
+
+    if (vid && VIDEO_BY_ID.has(vid)) {
+      openVideo(vid, { autoplay: !isInitial, scroll: !isInitial, updateHash: false });
+      return;
+    }
+
+    if (activeVideoId && !vid) {
+      closeTheater(false);
+    }
+
+    if (mod && MODULE_BY_CODE.has(mod.toUpperCase())) {
+      setModuleFilter(mod.toUpperCase(), false);
+    }
+  }
+
+  // Event listeners
+  els.moduleTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-module-tab]');
+    if (!btn) return;
+    setModuleFilter(btn.dataset.moduleTab, true);
+  });
+
+  els.btnUnwatchedOnly.addEventListener('click', () => {
+    unwatchedOnly = !unwatchedOnly;
+    els.btnUnwatchedOnly.setAttribute('aria-pressed', unwatchedOnly ? 'true' : 'false');
+    renderCatalog();
+  });
+
+  els.searchInput.addEventListener('input', () => {
+    searchQuery = els.searchInput.value;
+    renderCatalog();
+  });
+
+  els.modulesContainer.addEventListener('click', (e) => {
+    const watchBtn = e.target.closest('[data-toggle-watched]');
+    if (watchBtn) {
+      e.stopPropagation();
+      toggleWatched(watchBtn.dataset.toggleWatched);
+      return;
+    }
+    const playBtn = e.target.closest('[data-play-video]');
+    if (playBtn) {
+      openVideo(playBtn.dataset.playVideo, { autoplay: true, scroll: true, updateHash: true });
+    }
+  });
+
+  els.queueList.addEventListener('click', (e) => {
+    const playBtn = e.target.closest('[data-play-video]');
+    if (playBtn) {
+      openVideo(playBtn.dataset.playVideo, { autoplay: true, scroll: false, updateHash: true });
+    }
+  });
+
+  els.btnResume.addEventListener('click', () => {
+    const vid = els.btnResume.dataset.videoId;
+    if (vid) openVideo(vid, { autoplay: true, scroll: true, updateHash: true });
+  });
+
+  els.btnResetProgress.addEventListener('click', () => {
+    if (!window.confirm('Clear all watched lesson checkmarks on this device?')) return;
+    watchedSet.clear();
+    saveWatched();
+    saveLastVideo(null);
+    updateProgressUI();
+    updateTheaterWatchedButton();
+    if (activeVideoId) renderTheaterQueue(VIDEO_BY_ID.get(activeVideoId));
+    renderCatalog();
+  });
+
+  els.btnCloseTheater.addEventListener('click', () => closeTheater(true));
+
+  els.btnMarkWatched.addEventListener('click', () => {
+    if (activeVideoId) toggleWatched(activeVideoId);
+  });
+
+  els.btnPrevEp.addEventListener('click', () => {
+    const id = els.btnPrevEp.dataset.videoId;
+    if (id) openVideo(id, { autoplay: true, scroll: false, updateHash: true });
+  });
+
+  els.btnNextEp.addEventListener('click', () => {
+    const id = els.btnNextEp.dataset.videoId;
+    if (id) openVideo(id, { autoplay: true, scroll: false, updateHash: true });
+  });
+
+  els.btnCopyLink.addEventListener('click', async () => {
+    if (!activeVideoId) return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#v=${activeVideoId}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const tmp = document.createElement('input');
+      tmp.value = shareUrl;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      tmp.remove();
+    }
+    els.btnCopyLinkLabel.textContent = 'Copied!';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      els.btnCopyLinkLabel.textContent = 'Copy link';
+    }, 1800);
+  });
+
+  els.btnClearFilters.addEventListener('click', clearAllFilters);
+  els.btnEmptyReset.addEventListener('click', clearAllFilters);
+
+  els.brandHome.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeTheater(true);
+    clearAllFilters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('hashchange', () => applyRouteFromLocation(false));
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const inInput = tag === 'INPUT' || tag === 'TEXTAREA';
+
+    if (e.key === '/' && !inInput) {
+      e.preventDefault();
+      els.searchInput.focus();
+      els.searchInput.select();
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      if (inInput) {
+        els.searchInput.blur();
+      } else if (activeVideoId) {
+        closeTheater(true);
+      }
+      return;
+    }
+
+    if (!inInput && activeVideoId) {
+      if (e.key === 'ArrowLeft' && els.btnPrevEp.dataset.videoId) {
+        openVideo(els.btnPrevEp.dataset.videoId, { autoplay: true, scroll: false, updateHash: true });
+      } else if (e.key === 'ArrowRight' && els.btnNextEp.dataset.videoId) {
+        openVideo(els.btnNextEp.dataset.videoId, { autoplay: true, scroll: false, updateHash: true });
+      }
+    }
+  });
+
+  // Initial render
+  renderHeroStats();
+  renderModuleTabs();
+  updateProgressUI();
+  renderCatalog();
+  applyRouteFromLocation(true);
+})();

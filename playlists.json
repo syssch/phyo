@@ -1,0 +1,37 @@
+{
+  "siteTitle": "PhO · Physics Olympiad",
+  "instructor": "張仕 Mr. Cheung Shi",
+  "school": "Sing Yin Secondary School",
+  "playlists": [
+    {
+      "id": "PLMzQl4sQ7EWA",
+      "code": "MA1",
+      "track": "math",
+      "summary": "Radians, small-angle approximations, vectors, components, trigonometry rules, and compound-angle identities."
+    },
+    {
+      "id": "PLDIaKrQ1BS1I",
+      "code": "PA1",
+      "track": "physics",
+      "summary": "Frames of reference, subscript velocity chains, escalators, river crossings, minimum drift, and intercept problems."
+    },
+    {
+      "id": "PLEaVb4b-uODk",
+      "code": "PA2",
+      "track": "physics",
+      "summary": "Equilibrium on slopes, triangle of forces, hanging chains, cones, spring balances, and spring combinations."
+    },
+    {
+      "id": "PLJ6sz21sPoZs",
+      "code": "PA3",
+      "track": "physics",
+      "summary": "Static friction, determining friction direction, rough slopes, blocks on wedges, and optimal pulling angles."
+    },
+    {
+      "id": "PLRv-7Ksac-XE",
+      "code": "PA4",
+      "track": "physics",
+      "summary": "Newton's laws, motion on rough slopes, scales in lifts, self-pulling systems, cut strings, and terminal velocity."
+    }
+  ]
+}
