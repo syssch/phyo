@@ -329,7 +329,16 @@
     }
 
     const isNotesTab = activeModuleCode === 'NOTES';
-    const heading = isNotesTab ? 'All Course Notes (PDF)' : 'More Module Notes (PA5–PA17)';
+    const extraRange = EXTRA_NOTES.length > 1
+      ? `${EXTRA_NOTES[0].code}–${EXTRA_NOTES[EXTRA_NOTES.length - 1].code}`
+      : EXTRA_NOTES.length === 1
+        ? EXTRA_NOTES[0].code
+        : '';
+    const heading = isNotesTab
+      ? 'All Course Notes (PDF)'
+      : extraRange
+        ? `More Module Notes (${extraRange})`
+        : 'More Module Notes';
     const subtitle = isNotesTab
       ? 'Student and Teacher version PDF notes for every Physics Olympiad module (MA1, PA1–PA17).'
       : 'PDF lecture notes (Student & Teacher versions) for upcoming modules without video playlists yet.';
