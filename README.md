@@ -13,6 +13,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA2` | Statics I | 6 | [PLEaVb4b-uODk](https://www.youtube.com/playlist?list=PLEaVb4b-uODk) |
 | `PA3` | Statics II | 5 | [PLJ6sz21sPoZs](https://www.youtube.com/playlist?list=PLJ6sz21sPoZs) |
 | `PA4` | Dynamics I | 6 | [PLRv-7Ksac-XE](https://www.youtube.com/playlist?list=PLRv-7Ksac-XE) |
+| `PA5` | Dynamics II | 6 | [PLSrZm6nvc9DQ](https://www.youtube.com/playlist?list=PLSrZm6nvc9DQ) |
 
 ## Features
 

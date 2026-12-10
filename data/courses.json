@@ -2,7 +2,8 @@
   "siteTitle": "PhO · Physics Olympiad",
   "instructor": "張仕 Mr. Cheung Shi",
   "school": "Sing Yin Secondary School",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10",
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
   "modules": [
     {
       "playlistId": "PLMzQl4sQ7EWA",
@@ -371,19 +372,73 @@
         "student": "https://drive.google.com/file/d/1tOr-CFyv67KnVlRKvuz0Kb7PUZj4gBIl/view",
         "teacher": "https://drive.google.com/file/d/1u6-GHWTlXk2dklCpNnuK5_QPTKNs2S2_/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLSrZm6nvc9DQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLSrZm6nvc9DQ",
       "code": "PA5",
       "track": "physics",
       "title": "Dynamics II",
+      "fullTitle": "PA5 Dynamics II",
+      "summary": "Connected bodies, Atwood machines, moving pulleys, slipping thresholds, blocks on moving boards, and movable wedges.",
+      "totalSeconds": 3049,
+      "videos": [
+        {
+          "id": "3akLqwKFbYc",
+          "ep": 1,
+          "title": "Pulled apart",
+          "rawTitle": "PA5 ep01 Pulled apart",
+          "duration": "7:01",
+          "seconds": 421
+        },
+        {
+          "id": "80nDWntVbnM",
+          "ep": 2,
+          "title": "Atwood machine",
+          "rawTitle": "PA5 ep02 Atwood machine",
+          "duration": "9:18",
+          "seconds": 558
+        },
+        {
+          "id": "UblSt83q678",
+          "ep": 3,
+          "title": "Moving pulley",
+          "rawTitle": "PA5 ep03 Moving pulley",
+          "duration": "8:37",
+          "seconds": 517
+        },
+        {
+          "id": "yIbRsbvJJgg",
+          "ep": 4,
+          "title": "Do they slip",
+          "rawTitle": "PA5 ep04 Do they slip",
+          "duration": "9:29",
+          "seconds": 569
+        },
+        {
+          "id": "xlSJ0WnD4kM",
+          "ep": 5,
+          "title": "Sliding off a board",
+          "rawTitle": "PA5 ep05 Sliding off a board",
+          "duration": "8:24",
+          "seconds": 504
+        },
+        {
+          "id": "a7FN1zhYXgs",
+          "ep": 6,
+          "title": "Wedge pushes back",
+          "rawTitle": "PA5 ep06 Wedge pushes back",
+          "duration": "8:00",
+          "seconds": 480
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1Kk2ezc2gpFdHuhqxB3iZGrr34Z1uIXu5/view",
         "teacher": "https://drive.google.com/file/d/1JB304PWgNyMn6ChaNf445HH-Ynv9ct0w/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA6",
       "track": "physics",
