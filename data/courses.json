@@ -500,18 +500,73 @@
         "student": "https://drive.google.com/file/d/1w9AKNLQILY7cjUmoLztSJ6-nxxC_Bx5n/view",
         "teacher": "https://drive.google.com/file/d/12UVXWL1Y47lGrXMPjc9QXNzAKO5O_7xz/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLErIbSuGzKas",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLErIbSuGzKas",
       "code": "PA7",
       "track": "physics",
       "title": "Liquid Pressure and Buoyancy",
+      "fullTitle": "PA7 Liquid Pressure and Buoyancy",
+      "summary": "Hydrostatic pressure and depth, U-tube manometers, hydrostatic paradox, Archimedes' principle and flotation, balance readings, and buoyant torques.",
+      "totalSeconds": 3145,
+      "videos": [
+        {
+          "id": "Sk9WSdlq-eg",
+          "ep": 1,
+          "title": "Pressure and depth",
+          "rawTitle": "PA7 ep01 Pressure and depth",
+          "duration": "8:57",
+          "seconds": 537
+        },
+        {
+          "id": "U6isZm3MPDw",
+          "ep": 2,
+          "title": "Oil in a U tube",
+          "rawTitle": "PA7 ep02 Oil in a U tube",
+          "duration": "7:50",
+          "seconds": 470
+        },
+        {
+          "id": "YNAmBLO8FCY",
+          "ep": 3,
+          "title": "Shape and the base",
+          "rawTitle": "PA7 ep03 Shape and the base",
+          "duration": "8:34",
+          "seconds": 514
+        },
+        {
+          "id": "TqNqvphKgBI",
+          "ep": 4,
+          "title": "Why things float",
+          "rawTitle": "PA7 ep04 Why things float",
+          "duration": "9:34",
+          "seconds": 574
+        },
+        {
+          "id": "DAL5CL8NBA8",
+          "ep": 5,
+          "title": "What the balance reads",
+          "rawTitle": "PA7 ep05 What the balance reads",
+          "duration": "8:52",
+          "seconds": 532
+        },
+        {
+          "id": "uRSwYGb5y1U",
+          "ep": 6,
+          "title": "Buoyancy can turn",
+          "rawTitle": "PA7 ep06 Buoyancy can turn",
+          "duration": "8:38",
+          "seconds": 518
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/115gtPYBHLBWvyBKqxI1bBZHvvc_ISQRR/view",
         "teacher": "https://drive.google.com/file/d/1Tx0Uw08W6ThMKuBrHVYHrmSEct1Yb_4s/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA8",
       "track": "physics",

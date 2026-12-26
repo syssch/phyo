@@ -15,6 +15,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA4` | Dynamics I | 6 | [PLRv-7Ksac-XE](https://www.youtube.com/playlist?list=PLRv-7Ksac-XE) |
 | `PA5` | Dynamics II | 6 | [PLSrZm6nvc9DQ](https://www.youtube.com/playlist?list=PLSrZm6nvc9DQ) |
 | `PA6` | Moments and Centre of Gravity | 6 | [PLJ7B2zb1lGw8](https://www.youtube.com/playlist?list=PLJ7B2zb1lGw8) |
+| `PA7` | Liquid Pressure and Buoyancy | 6 | [PLErIbSuGzKas](https://www.youtube.com/playlist?list=PLErIbSuGzKas) |
 
 ## Features
 

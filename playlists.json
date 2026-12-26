@@ -72,19 +72,20 @@
         "student": "https://drive.google.com/file/d/1w9AKNLQILY7cjUmoLztSJ6-nxxC_Bx5n/view",
         "teacher": "https://drive.google.com/file/d/12UVXWL1Y47lGrXMPjc9QXNzAKO5O_7xz/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLErIbSuGzKas",
       "code": "PA7",
       "track": "physics",
-      "title": "Liquid Pressure and Buoyancy",
+      "summary": "Hydrostatic pressure and depth, U-tube manometers, hydrostatic paradox, Archimedes' principle and flotation, balance readings, and buoyant torques.",
       "notes": {
         "student": "https://drive.google.com/file/d/115gtPYBHLBWvyBKqxI1bBZHvvc_ISQRR/view",
         "teacher": "https://drive.google.com/file/d/1Tx0Uw08W6ThMKuBrHVYHrmSEct1Yb_4s/view"
       }
-    },
+    }
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": [
     {
       "code": "PA8",
       "track": "physics",
