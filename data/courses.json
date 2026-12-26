@@ -564,18 +564,81 @@
         "student": "https://drive.google.com/file/d/115gtPYBHLBWvyBKqxI1bBZHvvc_ISQRR/view",
         "teacher": "https://drive.google.com/file/d/1Tx0Uw08W6ThMKuBrHVYHrmSEct1Yb_4s/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLErdDFlXam3w",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLErdDFlXam3w",
       "code": "PA8",
       "track": "physics",
       "title": "Work, Energy and Power",
+      "fullTitle": "PA8 Work, Energy and Power",
+      "summary": "Work done by constant and varying forces, work-energy theorem, conservative forces and potential energy, frictional losses, lifting chains, and power and top speed.",
+      "totalSeconds": 3734,
+      "videos": [
+        {
+          "id": "Awabe1-eHdo",
+          "ep": 1,
+          "title": "Work done by a force",
+          "rawTitle": "PA8 ep01 Work done by a force",
+          "duration": "8:06",
+          "seconds": 486
+        },
+        {
+          "id": "SJ3IsP_ra_s",
+          "ep": 2,
+          "title": "Work from the area",
+          "rawTitle": "PA8 ep02 Work from the area",
+          "duration": "9:19",
+          "seconds": 559
+        },
+        {
+          "id": "EvGXIc6P7d0",
+          "ep": 3,
+          "title": "Where kinetic energy comes from",
+          "rawTitle": "PA8 ep03 Where kinetic energy comes from",
+          "duration": "7:56",
+          "seconds": 476
+        },
+        {
+          "id": "4S5MJnhe-MQ",
+          "ep": 4,
+          "title": "Energy that comes back",
+          "rawTitle": "PA8 ep04 Energy that comes back",
+          "duration": "9:53",
+          "seconds": 593
+        },
+        {
+          "id": "AQxYS6cjaeI",
+          "ep": 5,
+          "title": "Friction takes its share",
+          "rawTitle": "PA8 ep05 Friction takes its share",
+          "duration": "9:36",
+          "seconds": 576
+        },
+        {
+          "id": "IPqumK6S-y0",
+          "ep": 6,
+          "title": "Lifting a chain",
+          "rawTitle": "PA8 ep06 Lifting a chain",
+          "duration": "8:15",
+          "seconds": 495
+        },
+        {
+          "id": "75eB9AxkDdo",
+          "ep": 7,
+          "title": "Power and top speed",
+          "rawTitle": "PA8 ep07 Power and top speed",
+          "duration": "9:09",
+          "seconds": 549
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1WXzgy8gtO-Ia9ynP6hzhibThLBjtyrxd/view",
         "teacher": "https://drive.google.com/file/d/1YupL-KoZiJp5dqZWAGpEwRjyvt26Zq1C/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA9",
       "track": "physics",

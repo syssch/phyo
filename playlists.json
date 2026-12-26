@@ -82,19 +82,20 @@
         "student": "https://drive.google.com/file/d/115gtPYBHLBWvyBKqxI1bBZHvvc_ISQRR/view",
         "teacher": "https://drive.google.com/file/d/1Tx0Uw08W6ThMKuBrHVYHrmSEct1Yb_4s/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLErdDFlXam3w",
       "code": "PA8",
       "track": "physics",
-      "title": "Work, Energy and Power",
+      "summary": "Work done by constant and varying forces, work-energy theorem, conservative forces and potential energy, frictional losses, lifting chains, and power and top speed.",
       "notes": {
         "student": "https://drive.google.com/file/d/1WXzgy8gtO-Ia9ynP6hzhibThLBjtyrxd/view",
         "teacher": "https://drive.google.com/file/d/1YupL-KoZiJp5dqZWAGpEwRjyvt26Zq1C/view"
       }
-    },
+    }
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": [
     {
       "code": "PA9",
       "track": "physics",
