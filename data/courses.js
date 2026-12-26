@@ -3,7 +3,7 @@ window.PHYO_DATA = {
   "siteTitle": "PhO · Physics Olympiad",
   "instructor": "張仕 Mr. Cheung Shi",
   "school": "Sing Yin Secondary School",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-26",
   "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
   "modules": [
     {
@@ -437,18 +437,73 @@ window.PHYO_DATA = {
         "student": "https://drive.google.com/file/d/1Kk2ezc2gpFdHuhqxB3iZGrr34Z1uIXu5/view",
         "teacher": "https://drive.google.com/file/d/1JB304PWgNyMn6ChaNf445HH-Ynv9ct0w/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLJ7B2zb1lGw8",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLJ7B2zb1lGw8",
       "code": "PA6",
       "track": "physics",
       "title": "Moments and Centre of Gravity",
+      "fullTitle": "PA6 Moments and Centre of Gravity",
+      "summary": "Turning effect of a force, tipping planks, ladders against walls, three concurrent forces, centre of mass, and hanging or toppling.",
+      "totalSeconds": 3044,
+      "videos": [
+        {
+          "id": "F6OV7_LPc00",
+          "ep": 1,
+          "title": "Turning effect",
+          "rawTitle": "PA6 ep01 Turning effect",
+          "duration": "6:55",
+          "seconds": 415
+        },
+        {
+          "id": "Fl5SWnKCVhM",
+          "ep": 2,
+          "title": "Tipping the plank",
+          "rawTitle": "PA6 ep02 Tipping the plank",
+          "duration": "9:20",
+          "seconds": 560
+        },
+        {
+          "id": "iOJSGs-lljE",
+          "ep": 3,
+          "title": "Ladder against a wall",
+          "rawTitle": "PA6 ep03 Ladder against a wall",
+          "duration": "9:09",
+          "seconds": 549
+        },
+        {
+          "id": "8vvQIjpBXHA",
+          "ep": 4,
+          "title": "Three forces meet",
+          "rawTitle": "PA6 ep04 Three forces meet",
+          "duration": "8:53",
+          "seconds": 533
+        },
+        {
+          "id": "qlFhu_SjbBI",
+          "ep": 5,
+          "title": "Centre of mass",
+          "rawTitle": "PA6 ep05 Centre of mass",
+          "duration": "8:27",
+          "seconds": 507
+        },
+        {
+          "id": "Kc6wQNJUraM",
+          "ep": 6,
+          "title": "Hang or topple",
+          "rawTitle": "PA6 ep06 Hang or topple",
+          "duration": "8:00",
+          "seconds": 480
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1w9AKNLQILY7cjUmoLztSJ6-nxxC_Bx5n/view",
         "teacher": "https://drive.google.com/file/d/12UVXWL1Y47lGrXMPjc9QXNzAKO5O_7xz/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA7",
       "track": "physics",

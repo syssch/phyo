@@ -62,19 +62,20 @@
         "student": "https://drive.google.com/file/d/1Kk2ezc2gpFdHuhqxB3iZGrr34Z1uIXu5/view",
         "teacher": "https://drive.google.com/file/d/1JB304PWgNyMn6ChaNf445HH-Ynv9ct0w/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLJ7B2zb1lGw8",
       "code": "PA6",
       "track": "physics",
-      "title": "Moments and Centre of Gravity",
+      "summary": "Turning effect of a force, tipping planks, ladders against walls, three concurrent forces, centre of mass, and hanging or toppling.",
       "notes": {
         "student": "https://drive.google.com/file/d/1w9AKNLQILY7cjUmoLztSJ6-nxxC_Bx5n/view",
         "teacher": "https://drive.google.com/file/d/12UVXWL1Y47lGrXMPjc9QXNzAKO5O_7xz/view"
       }
-    },
+    }
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": [
     {
       "code": "PA7",
       "track": "physics",
