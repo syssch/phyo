@@ -19,6 +19,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA8` | Work, Energy and Power | 7 | [PLErdDFlXam3w](https://www.youtube.com/playlist?list=PLErdDFlXam3w) |
 | `PA9` | Impulse and Momentum I | 7 | [PLAhj18WsJIek](https://www.youtube.com/playlist?list=PLAhj18WsJIek) |
 | `PA10` | Momentum II | 7 | [PLKSIrEdQTOf8](https://www.youtube.com/playlist?list=PLKSIrEdQTOf8) |
+| `PA11` | Non-inertial Frames | 7 | [PLBjlwptA3zPw](https://www.youtube.com/playlist?list=PLBjlwptA3zPw) |
 
 ## Features
 

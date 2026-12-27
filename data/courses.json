@@ -780,18 +780,81 @@
         "student": "https://drive.google.com/file/d/1wJ8ytCIIRPW92oG9FjwF-zWgqEH5siiX/view",
         "teacher": "https://drive.google.com/file/d/1mO_G1WqCAahBnpM-jh_kiavkU5Bk_1DK/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLBjlwptA3zPw",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLBjlwptA3zPw",
       "code": "PA11",
       "track": "physics",
       "title": "Non-inertial Frames",
+      "fullTitle": "PA11 Non-inertial Frames",
+      "summary": "Pseudo forces in accelerating frames, falling objects in lifts, effective gravity, helium balloons in accelerating cars, non-slipping wedges, and accelerating frames on sliding wedges.",
+      "totalSeconds": 3268,
+      "videos": [
+        {
+          "id": "C9lqeyTOOqo",
+          "ep": 1,
+          "title": "Nothing pushed you",
+          "rawTitle": "PA11 ep01 Nothing pushed you",
+          "duration": "8:10",
+          "seconds": 490
+        },
+        {
+          "id": "zqMDjBPax5k",
+          "ep": 2,
+          "title": "The screw that falls faster",
+          "rawTitle": "PA11 ep02 The screw that falls faster",
+          "duration": "7:46",
+          "seconds": 466
+        },
+        {
+          "id": "i2hDxoX0074",
+          "ep": 3,
+          "title": "Which way is down",
+          "rawTitle": "PA11 ep03 Which way is down",
+          "duration": "7:40",
+          "seconds": 460
+        },
+        {
+          "id": "PdlAeydRkEg",
+          "ep": 4,
+          "title": "The balloon that leans forwards",
+          "rawTitle": "PA11 ep04 The balloon that leans forwards",
+          "duration": "7:20",
+          "seconds": 440
+        },
+        {
+          "id": "pP_0x6HoZ0A",
+          "ep": 5,
+          "title": "Pushed so nothing slips",
+          "rawTitle": "PA11 ep05 Pushed so nothing slips",
+          "duration": "8:14",
+          "seconds": 494
+        },
+        {
+          "id": "SdiyOcRpTMU",
+          "ep": 6,
+          "title": "The shelf on a slide",
+          "rawTitle": "PA11 ep06 The shelf on a slide",
+          "duration": "7:33",
+          "seconds": 453
+        },
+        {
+          "id": "nWql7TRUbhA",
+          "ep": 7,
+          "title": "The wedge that slides away",
+          "rawTitle": "PA11 ep07 The wedge that slides away",
+          "duration": "7:45",
+          "seconds": 465
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1U9mEzsIjNENbpb18Z7TX7gDI5QRy6X5l/view",
         "teacher": "https://drive.google.com/file/d/18ay5_d9W-kj-VdQlnmdS5rkzpsv1VcZE/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA12",
       "track": "physics",

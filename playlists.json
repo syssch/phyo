@@ -112,19 +112,20 @@
         "student": "https://drive.google.com/file/d/1wJ8ytCIIRPW92oG9FjwF-zWgqEH5siiX/view",
         "teacher": "https://drive.google.com/file/d/1mO_G1WqCAahBnpM-jh_kiavkU5Bk_1DK/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLBjlwptA3zPw",
       "code": "PA11",
       "track": "physics",
-      "title": "Non-inertial Frames",
+      "summary": "Pseudo forces in accelerating frames, falling objects in lifts, effective gravity, helium balloons in accelerating cars, non-slipping wedges, and accelerating frames on sliding wedges.",
       "notes": {
         "student": "https://drive.google.com/file/d/1U9mEzsIjNENbpb18Z7TX7gDI5QRy6X5l/view",
         "teacher": "https://drive.google.com/file/d/18ay5_d9W-kj-VdQlnmdS5rkzpsv1VcZE/view"
       }
-    },
+    }
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": [
     {
       "code": "PA12",
       "track": "physics",
