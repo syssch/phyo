@@ -997,27 +997,153 @@ window.PHYO_DATA = {
         "student": "https://drive.google.com/file/d/19PErbttqgDljaNFMDGduit8hMtPsZDR9/view",
         "teacher": "https://drive.google.com/file/d/1yKPxFY6ZfgrjuNIpWs2a3uY-MqDOzUmw/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLVzhjUzNWNTk",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLVzhjUzNWNTk",
       "code": "PA14",
       "track": "physics",
       "title": "Gravitation I",
+      "fullTitle": "PA14 Gravitation I",
+      "summary": "Newton's law of gravitation, superposition and cavities, Kepler's laws, weighing planets, binary and triple star orbits, and gravity inside a uniform sphere.",
+      "totalSeconds": 3362,
+      "videos": [
+        {
+          "id": "gikB_StIeaY",
+          "ep": 1,
+          "title": "How far gravity reaches",
+          "rawTitle": "PA14 ep01 How far gravity reaches",
+          "duration": "8:13",
+          "seconds": 493
+        },
+        {
+          "id": "Pzrx8Wy1cxc",
+          "ep": 2,
+          "title": "A planet with a hole",
+          "rawTitle": "PA14 ep02 A planet with a hole",
+          "duration": "7:47",
+          "seconds": 467
+        },
+        {
+          "id": "i7FpQdWm7C8",
+          "ep": 3,
+          "title": "Fast near the Sun",
+          "rawTitle": "PA14 ep03 Fast near the Sun",
+          "duration": "7:28",
+          "seconds": 448
+        },
+        {
+          "id": "UoM-JCX0mV8",
+          "ep": 4,
+          "title": "Weighing the Earth",
+          "rawTitle": "PA14 ep04 Weighing the Earth",
+          "duration": "8:30",
+          "seconds": 510
+        },
+        {
+          "id": "N9tJY6hh2LI",
+          "ep": 5,
+          "title": "Two stars one centre",
+          "rawTitle": "PA14 ep05 Two stars one centre",
+          "duration": "8:14",
+          "seconds": 494
+        },
+        {
+          "id": "jskb6KdNJC4",
+          "ep": 6,
+          "title": "Three stars in step",
+          "rawTitle": "PA14 ep06 Three stars in step",
+          "duration": "7:45",
+          "seconds": 465
+        },
+        {
+          "id": "WyA0GmEPmqI",
+          "ep": 7,
+          "title": "Gravity inside a planet",
+          "rawTitle": "PA14 ep07 Gravity inside a planet",
+          "duration": "8:05",
+          "seconds": 485
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1taIO6Q-6nV9LkPiEJfC-M-SrvkN3t8FQ/view",
         "teacher": "https://drive.google.com/file/d/1SK0IpCSUvkfzazCXlXA4Kw1mrWdE0y1V/view"
       }
     },
     {
+      "playlistId": "PLekWR5lki5eo",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLekWR5lki5eo",
       "code": "PA15",
       "track": "physics",
       "title": "Gravitation II",
+      "fullTitle": "PA15 Gravitation II",
+      "summary": "Gravitational potential energy, escape velocity, conic trajectories, circular orbital energy, Hohmann transfers, planetary rendezvous, and escaping the Solar System.",
+      "totalSeconds": 3450,
+      "videos": [
+        {
+          "id": "wGKUtGdo4hU",
+          "ep": 1,
+          "title": "Why energy goes negative",
+          "rawTitle": "PA15 ep01 Why energy goes negative",
+          "duration": "9:09",
+          "seconds": 549
+        },
+        {
+          "id": "7mbOOS7rBhk",
+          "ep": 2,
+          "title": "Fast enough to leave",
+          "rawTitle": "PA15 ep02 Fast enough to leave",
+          "duration": "8:20",
+          "seconds": 500
+        },
+        {
+          "id": "E9W5BMUoJoI",
+          "ep": 3,
+          "title": "One launch six paths",
+          "rawTitle": "PA15 ep03 One launch six paths",
+          "duration": "8:45",
+          "seconds": 525
+        },
+        {
+          "id": "lZyamEWK00s",
+          "ep": 4,
+          "title": "Higher but slower",
+          "rawTitle": "PA15 ep04 Higher but slower",
+          "duration": "8:04",
+          "seconds": 484
+        },
+        {
+          "id": "XtHMjOQGd8I",
+          "ep": 5,
+          "title": "Two burns to climb",
+          "rawTitle": "PA15 ep05 Two burns to climb",
+          "duration": "7:41",
+          "seconds": 461
+        },
+        {
+          "id": "nMsa7AzZFjQ",
+          "ep": 6,
+          "title": "Aim where it will be",
+          "rawTitle": "PA15 ep06 Aim where it will be",
+          "duration": "8:08",
+          "seconds": 488
+        },
+        {
+          "id": "Fvz1AVOLLoI",
+          "ep": 7,
+          "title": "Leaving the Sun behind",
+          "rawTitle": "PA15 ep07 Leaving the Sun behind",
+          "duration": "7:23",
+          "seconds": 443
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/10_j7hgQnVW0FGvB8W8SAiuRs1K5BaKx4/view",
         "teacher": "https://drive.google.com/file/d/1aGXgpau1P8tWUmqHs-MJVvl0fegFJfHy/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA16",
       "track": "physics",

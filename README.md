@@ -22,6 +22,8 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA11` | Non-inertial Frames | 7 | [PLBjlwptA3zPw](https://www.youtube.com/playlist?list=PLBjlwptA3zPw) |
 | `PA12` | Projectile Motion | 7 | [PLMAbgVXulQ64](https://www.youtube.com/playlist?list=PLMAbgVXulQ64) |
 | `PA13` | Circular Motion | 7 | [PLaNQsqqvq8es](https://www.youtube.com/playlist?list=PLaNQsqqvq8es) |
+| `PA14` | Gravitation I | 7 | [PLVzhjUzNWNTk](https://www.youtube.com/playlist?list=PLVzhjUzNWNTk) |
+| `PA15` | Gravitation II | 7 | [PLekWR5lki5eo](https://www.youtube.com/playlist?list=PLekWR5lki5eo) |
 
 ## Features
 
