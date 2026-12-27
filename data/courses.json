@@ -924,18 +924,81 @@
         "student": "https://drive.google.com/file/d/1kN-gnXc3OV-B43x4VDy9zeP2_rIhdYGl/view",
         "teacher": "https://drive.google.com/file/d/14p08cmflnq-w7eTNo9yshha4x74Qmpsq/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLaNQsqqvq8es",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLaNQsqqvq8es",
       "code": "PA13",
       "track": "physics",
       "title": "Circular Motion",
+      "fullTitle": "PA13 Circular Motion",
+      "summary": "Angular speed and linear velocity, centripetal acceleration, turning cars and banked tracks, conical pendulums, crests and domes, vertical loops, and pendulum-peg catches.",
+      "totalSeconds": 3329,
+      "videos": [
+        {
+          "id": "Lr-Y0ZZL_d8",
+          "ep": 1,
+          "title": "Same turn different speed",
+          "rawTitle": "PA13 ep01 Same turn different speed",
+          "duration": "7:35",
+          "seconds": 455
+        },
+        {
+          "id": "dXQj33ceLmY",
+          "ep": 2,
+          "title": "Which way it accelerates",
+          "rawTitle": "PA13 ep02 Which way it accelerates",
+          "duration": "7:28",
+          "seconds": 448
+        },
+        {
+          "id": "TwDvhpU-z7k",
+          "ep": 3,
+          "title": "What turns the car",
+          "rawTitle": "PA13 ep03 What turns the car",
+          "duration": "7:57",
+          "seconds": 477
+        },
+        {
+          "id": "f0Ag7H2QRvk",
+          "ep": 4,
+          "title": "The leaning string",
+          "rawTitle": "PA13 ep04 The leaning string",
+          "duration": "8:19",
+          "seconds": 499
+        },
+        {
+          "id": "jL98cKu1XOM",
+          "ep": 5,
+          "title": "When you leave the ground",
+          "rawTitle": "PA13 ep05 When you leave the ground",
+          "duration": "8:08",
+          "seconds": 488
+        },
+        {
+          "id": "FtdN7BOHhk8",
+          "ep": 6,
+          "title": "Round the loop",
+          "rawTitle": "PA13 ep06 Round the loop",
+          "duration": "7:58",
+          "seconds": 478
+        },
+        {
+          "id": "E4fJ62XU66I",
+          "ep": 7,
+          "title": "The peg that catches",
+          "rawTitle": "PA13 ep07 The peg that catches",
+          "duration": "8:04",
+          "seconds": 484
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/19PErbttqgDljaNFMDGduit8hMtPsZDR9/view",
         "teacher": "https://drive.google.com/file/d/1yKPxFY6ZfgrjuNIpWs2a3uY-MqDOzUmw/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA14",
       "track": "physics",

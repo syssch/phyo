@@ -21,6 +21,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA10` | Momentum II | 7 | [PLKSIrEdQTOf8](https://www.youtube.com/playlist?list=PLKSIrEdQTOf8) |
 | `PA11` | Non-inertial Frames | 7 | [PLBjlwptA3zPw](https://www.youtube.com/playlist?list=PLBjlwptA3zPw) |
 | `PA12` | Projectile Motion | 7 | [PLMAbgVXulQ64](https://www.youtube.com/playlist?list=PLMAbgVXulQ64) |
+| `PA13` | Circular Motion | 7 | [PLaNQsqqvq8es](https://www.youtube.com/playlist?list=PLaNQsqqvq8es) |
 
 ## Features
 
