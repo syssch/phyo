@@ -17,6 +17,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA6` | Moments and Centre of Gravity | 6 | [PLJ7B2zb1lGw8](https://www.youtube.com/playlist?list=PLJ7B2zb1lGw8) |
 | `PA7` | Liquid Pressure and Buoyancy | 6 | [PLErIbSuGzKas](https://www.youtube.com/playlist?list=PLErIbSuGzKas) |
 | `PA8` | Work, Energy and Power | 7 | [PLErdDFlXam3w](https://www.youtube.com/playlist?list=PLErdDFlXam3w) |
+| `PA9` | Impulse and Momentum I | 7 | [PLAhj18WsJIek](https://www.youtube.com/playlist?list=PLAhj18WsJIek) |
 
 ## Features
 

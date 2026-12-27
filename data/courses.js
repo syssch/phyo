@@ -3,7 +3,7 @@ window.PHYO_DATA = {
   "siteTitle": "PhO · Physics Olympiad",
   "instructor": "張仕 Mr. Cheung Shi",
   "school": "Sing Yin Secondary School",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
   "modules": [
     {
@@ -637,18 +637,81 @@ window.PHYO_DATA = {
         "student": "https://drive.google.com/file/d/1WXzgy8gtO-Ia9ynP6hzhibThLBjtyrxd/view",
         "teacher": "https://drive.google.com/file/d/1YupL-KoZiJp5dqZWAGpEwRjyvt26Zq1C/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLAhj18WsJIek",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLAhj18WsJIek",
       "code": "PA9",
       "track": "physics",
       "title": "Impulse and Momentum I",
+      "fullTitle": "PA9 Impulse and Momentum I",
+      "summary": "Impulse and momentum change, continuous fluid jets, conservation of momentum, movable wedges, elastic and inelastic collisions, and stacked-ball rebounds.",
+      "totalSeconds": 3572,
+      "videos": [
+        {
+          "id": "dWGaB3pyaBI",
+          "ep": 1,
+          "title": "What a hit changes",
+          "rawTitle": "PA9 ep01 What a hit changes",
+          "duration": "8:43",
+          "seconds": 523
+        },
+        {
+          "id": "PPRvCdD7TT0",
+          "ep": 2,
+          "title": "The push of a water jet",
+          "rawTitle": "PA9 ep02 The push of a water jet",
+          "duration": "7:59",
+          "seconds": 479
+        },
+        {
+          "id": "xNbJQm8G45M",
+          "ep": 3,
+          "title": "Why momentum is conserved",
+          "rawTitle": "PA9 ep03 Why momentum is conserved",
+          "duration": "8:26",
+          "seconds": 506
+        },
+        {
+          "id": "WY3EhsXN5Zo",
+          "ep": 4,
+          "title": "The slope that slides away",
+          "rawTitle": "PA9 ep04 The slope that slides away",
+          "duration": "8:42",
+          "seconds": 522
+        },
+        {
+          "id": "b49ILvDl1aM",
+          "ep": 5,
+          "title": "Bouncy or sticky",
+          "rawTitle": "PA9 ep05 Bouncy or sticky",
+          "duration": "9:38",
+          "seconds": 578
+        },
+        {
+          "id": "PDwOycvRVN0",
+          "ep": 6,
+          "title": "Hitting something at rest",
+          "rawTitle": "PA9 ep06 Hitting something at rest",
+          "duration": "8:44",
+          "seconds": 524
+        },
+        {
+          "id": "TP8GBt-NG74",
+          "ep": 7,
+          "title": "Higher than you dropped it",
+          "rawTitle": "PA9 ep07 Higher than you dropped it",
+          "duration": "7:20",
+          "seconds": 440
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/14yhe1KNTe7FodFtdUDgkFdZp_dS4igSY/view",
         "teacher": "https://drive.google.com/file/d/1FuqSsj-HOLsmXOcyLuaOTCyQN295DV2w/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA10",
       "track": "physics",
