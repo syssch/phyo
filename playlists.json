@@ -122,19 +122,20 @@
         "student": "https://drive.google.com/file/d/1U9mEzsIjNENbpb18Z7TX7gDI5QRy6X5l/view",
         "teacher": "https://drive.google.com/file/d/18ay5_d9W-kj-VdQlnmdS5rkzpsv1VcZE/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLMAbgVXulQ64",
       "code": "PA12",
       "track": "physics",
-      "title": "Projectile Motion",
+      "summary": "Independence of horizontal and vertical motion, maximum height and range, optimal launch angle, monkey-and-hunter aiming, projectiles on inclined planes, and bouncing down slopes.",
       "notes": {
         "student": "https://drive.google.com/file/d/1kN-gnXc3OV-B43x4VDy9zeP2_rIhdYGl/view",
         "teacher": "https://drive.google.com/file/d/14p08cmflnq-w7eTNo9yshha4x74Qmpsq/view"
       }
-    },
+    }
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": [
     {
       "code": "PA13",
       "track": "physics",

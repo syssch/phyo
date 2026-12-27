@@ -852,18 +852,81 @@
         "student": "https://drive.google.com/file/d/1U9mEzsIjNENbpb18Z7TX7gDI5QRy6X5l/view",
         "teacher": "https://drive.google.com/file/d/18ay5_d9W-kj-VdQlnmdS5rkzpsv1VcZE/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLMAbgVXulQ64",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLMAbgVXulQ64",
       "code": "PA12",
       "track": "physics",
       "title": "Projectile Motion",
+      "fullTitle": "PA12 Projectile Motion",
+      "summary": "Independence of horizontal and vertical motion, maximum height and range, optimal launch angle, monkey-and-hunter aiming, projectiles on inclined planes, and bouncing down slopes.",
+      "totalSeconds": 3571,
+      "videos": [
+        {
+          "id": "wHFk2TIy5L4",
+          "ep": 1,
+          "title": "Two motions at once",
+          "rawTitle": "PA12 ep01 Two motions at once",
+          "duration": "8:15",
+          "seconds": 495
+        },
+        {
+          "id": "_X1MrQ9PfPU",
+          "ep": 2,
+          "title": "How high how far",
+          "rawTitle": "PA12 ep02 How high how far",
+          "duration": "7:55",
+          "seconds": 475
+        },
+        {
+          "id": "AZQcTdYQHr8",
+          "ep": 3,
+          "title": "Why 45 goes furthest",
+          "rawTitle": "PA12 ep03 Why 45 goes furthest",
+          "duration": "8:09",
+          "seconds": 489
+        },
+        {
+          "id": "72VdXCH8_yA",
+          "ep": 4,
+          "title": "Aim straight at it",
+          "rawTitle": "PA12 ep04 Aim straight at it",
+          "duration": "8:22",
+          "seconds": 502
+        },
+        {
+          "id": "Kas3S6mycrg",
+          "ep": 5,
+          "title": "Throwing up a slope",
+          "rawTitle": "PA12 ep05 Throwing up a slope",
+          "duration": "8:44",
+          "seconds": 524
+        },
+        {
+          "id": "txF7RnGX3Hc",
+          "ep": 6,
+          "title": "Bouncing down a slope",
+          "rawTitle": "PA12 ep06 Bouncing down a slope",
+          "duration": "8:59",
+          "seconds": 539
+        },
+        {
+          "id": "hy2l2gXCo9M",
+          "ep": 7,
+          "title": "The longest ski jump",
+          "rawTitle": "PA12 ep07 The longest ski jump",
+          "duration": "9:07",
+          "seconds": 547
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1kN-gnXc3OV-B43x4VDy9zeP2_rIhdYGl/view",
         "teacher": "https://drive.google.com/file/d/14p08cmflnq-w7eTNo9yshha4x74Qmpsq/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA13",
       "track": "physics",
