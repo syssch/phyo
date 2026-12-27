@@ -80,6 +80,15 @@
     btnResume: document.getElementById('btn-resume'),
     btnResumeLabel: document.getElementById('btn-resume-label'),
     btnResetProgress: document.getElementById('btn-reset-progress'),
+    moduleNav: document.getElementById('module-nav'),
+    viewSegment: document.getElementById('view-segment'),
+    btnTopicsMenu: document.getElementById('btn-topics-menu'),
+    topicsTriggerBadge: document.getElementById('topics-trigger-badge'),
+    topicsTriggerLabel: document.getElementById('topics-trigger-label'),
+    topicsDrawer: document.getElementById('topics-drawer'),
+    topicsDrawerHint: document.getElementById('topics-drawer-hint'),
+    btnCloseTopics: document.getElementById('btn-close-topics'),
+    topicsGrid: document.getElementById('topics-grid'),
     moduleTabs: document.getElementById('module-tabs'),
     btnUnwatchedOnly: document.getElementById('btn-unwatched-only'),
     theaterSection: document.getElementById('theater-section'),
@@ -248,41 +257,137 @@
     }
   }
 
-  function renderModuleTabs() {
-    const tabs = [
-      { code: 'ALL', label: 'All Modules', shortLabel: 'All', count: ALL_VIDEOS.length },
-      ...DATA.modules.map((m) => ({
-        code: m.code,
-        label: `${m.code} ${m.title.replace('Mathematics for Physics Olympiad', 'Mathematics')}`,
-        shortLabel: m.code,
-        count: m.videos.length,
-      })),
-    ];
+  function openTopicsDrawer() {
+    if (!els.topicsDrawer || !els.btnTopicsMenu) return;
+    els.topicsDrawer.hidden = false;
+    els.btnTopicsMenu.setAttribute('aria-expanded', 'true');
+  }
 
-    if (ALL_NOTES.length > 0) {
-      tabs.push({
-        code: 'NOTES',
-        label: 'All PDF Notes',
-        shortLabel: 'Notes',
-        count: ALL_NOTES.length,
-      });
+  function closeTopicsDrawer() {
+    if (!els.topicsDrawer || !els.btnTopicsMenu) return;
+    els.topicsDrawer.hidden = true;
+    els.btnTopicsMenu.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleTopicsDrawer() {
+    if (!els.topicsDrawer) return;
+    if (els.topicsDrawer.hidden) openTopicsDrawer();
+    else closeTopicsDrawer();
+  }
+
+  function renderModuleTabs() {
+    // 1. Primary segmented switcher: All Modules | PDF Notes
+    if (els.viewSegment) {
+      const segments = [
+        { code: 'ALL', label: 'All Modules', shortLabel: 'All', count: ALL_VIDEOS.length },
+      ];
+      if (ALL_NOTES.length > 0) {
+        segments.push({
+          code: 'NOTES',
+          label: 'PDF Notes',
+          shortLabel: 'Notes',
+          count: ALL_NOTES.length,
+        });
+      }
+      els.viewSegment.innerHTML = segments
+        .map(
+          (s) => `
+        <button
+          type="button"
+          role="tab"
+          class="segment-btn${activeModuleCode === s.code ? ' is-active' : ''}"
+          aria-selected="${activeModuleCode === s.code ? 'true' : 'false'}"
+          data-module-tab="${escHtml(s.code)}">
+          <span class="segment-label-full">${escHtml(s.label)}</span>
+          <span class="segment-label-short">${escHtml(s.shortLabel)}</span>
+          <span class="segment-count">${s.count}</span>
+        </button>`
+        )
+        .join('');
     }
 
-    els.moduleTabs.innerHTML = tabs
-      .map(
-        (t) => `
-      <button
-        type="button"
-        role="tab"
-        class="module-tab${activeModuleCode === t.code ? ' is-active' : ''}"
-        aria-selected="${activeModuleCode === t.code ? 'true' : 'false'}"
-        data-module-tab="${escHtml(t.code)}">
-        <span class="tab-label-full">${escHtml(t.label)}</span>
-        <span class="tab-label-short">${escHtml(t.shortLabel)}</span>
-        <span class="tab-count">${t.count}</span>
-      </button>`
-      )
-      .join('');
+    // 2. Topics trigger button reflects selected module if one is active
+    const activeMod = MODULE_BY_CODE.get(activeModuleCode) || null;
+    if (els.btnTopicsMenu && els.topicsTriggerBadge && els.topicsTriggerLabel) {
+      if (activeMod) {
+        els.btnTopicsMenu.classList.add('is-module-selected');
+        els.topicsTriggerBadge.hidden = false;
+        els.topicsTriggerBadge.textContent = activeMod.code;
+        els.topicsTriggerBadge.className = `topics-trigger-badge ${
+          activeMod.track === 'math' ? 'topics-trigger-badge--math' : 'topics-trigger-badge--physics'
+        }`;
+        els.topicsTriggerLabel.textContent = activeMod.title.replace(
+          'Mathematics for Physics Olympiad',
+          'Mathematics'
+        );
+      } else {
+        els.btnTopicsMenu.classList.remove('is-module-selected');
+        els.topicsTriggerBadge.hidden = true;
+        els.topicsTriggerLabel.textContent = 'Topics';
+      }
+    }
+
+    // 3. Quick-jump module code strip (MA1 | PA1..PA13)
+    const stripParts = [];
+    DATA.modules.forEach((m, idx) => {
+      if (idx > 0 && m.track !== DATA.modules[idx - 1].track) {
+        stripParts.push('<span class="strip-divider" aria-hidden="true"></span>');
+      }
+      const watchedInMod = m.videos.filter((v) => watchedSet.has(v.id)).length;
+      const isComplete = m.videos.length > 0 && watchedInMod === m.videos.length;
+      const trackClass = m.track === 'math' ? 'module-tab--math' : 'module-tab--physics';
+      const shortTitle = m.title.replace('Mathematics for Physics Olympiad', 'Mathematics');
+      const tip = `${shortTitle} · ${m.videos.length}`;
+      stripParts.push(`
+        <button
+          type="button"
+          role="tab"
+          class="module-tab ${trackClass}${activeModuleCode === m.code ? ' is-active' : ''}${isComplete ? ' is-complete' : ''}"
+          aria-selected="${activeModuleCode === m.code ? 'true' : 'false'}"
+          aria-label="${escHtml(m.code)} ${escHtml(m.title)} (${m.videos.length} lessons)"
+          title="${escHtml(m.code)} ${escHtml(m.title)} (${m.videos.length} lessons)"
+          data-tooltip="${escHtml(tip)}"
+          data-module-tab="${escHtml(m.code)}">
+          <span>${escHtml(m.code)}</span>
+        </button>`);
+    });
+    els.moduleTabs.innerHTML = stripParts.join('');
+
+    // Keep active code pill centered when scrolling horizontally on phones
+    const activeTabEl = els.moduleTabs.querySelector('.module-tab.is-active');
+    if (activeTabEl && window.innerWidth <= 640) {
+      activeTabEl.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+
+    // 4. Expandable Topics syllabus grid drawer
+    if (els.topicsDrawerHint) {
+      els.topicsDrawerHint.textContent = `${DATA.modules.length} video modules · ${ALL_VIDEOS.length} lessons`;
+    }
+    if (els.topicsGrid) {
+      els.topicsGrid.innerHTML = DATA.modules
+        .map((m) => {
+          const watchedInMod = m.videos.filter((v) => watchedSet.has(v.id)).length;
+          const isComplete = m.videos.length > 0 && watchedInMod === m.videos.length;
+          const trackClass = m.track === 'math' ? 'code-pill--math' : 'code-pill--physics';
+          const progressText = isComplete
+            ? ' · <span class="topic-option-done">✓ Done</span>'
+            : watchedInMod > 0
+              ? ` · <span class="topic-option-done">${watchedInMod}/${m.videos.length} watched</span>`
+              : '';
+          return `
+          <button
+            type="button"
+            class="topic-option${activeModuleCode === m.code ? ' is-active' : ''}"
+            data-module-tab="${escHtml(m.code)}">
+            <span class="code-pill ${trackClass}">${escHtml(m.code)}</span>
+            <span class="topic-option-body">
+              <span class="topic-option-title">${escHtml(m.title)}</span>
+              <span class="topic-option-meta">${m.videos.length} lessons · ${formatDurationTotal(m.totalSeconds)}${progressText}</span>
+            </span>
+          </button>`;
+        })
+        .join('');
+    }
   }
 
   function getFilteredModules() {
@@ -897,6 +1002,7 @@
     if (activeVideoId) {
       renderTheaterQueue(VIDEO_BY_ID.get(activeVideoId));
     }
+    renderModuleTabs();
     renderCatalog();
   }
 
@@ -906,6 +1012,7 @@
     } else {
       activeModuleCode = MODULE_BY_CODE.has(code) ? code : 'ALL';
     }
+    closeTopicsDrawer();
     renderModuleTabs();
     renderCatalog();
     if (updateHash && !activeVideoId) {
@@ -925,6 +1032,7 @@
     activeModuleCode = 'ALL';
     els.searchInput.value = '';
     els.btnUnwatchedOnly.setAttribute('aria-pressed', 'false');
+    closeTopicsDrawer();
     renderModuleTabs();
     renderCatalog();
   }
@@ -953,10 +1061,29 @@
   }
 
   // Event listeners
-  els.moduleTabs.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-module-tab]');
-    if (!btn) return;
-    setModuleFilter(btn.dataset.moduleTab, true);
+  if (els.moduleNav) {
+    els.moduleNav.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-module-tab]');
+      if (!btn) return;
+      setModuleFilter(btn.dataset.moduleTab, true);
+    });
+  }
+
+  if (els.btnTopicsMenu) {
+    els.btnTopicsMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleTopicsDrawer();
+    });
+  }
+
+  if (els.btnCloseTopics) {
+    els.btnCloseTopics.addEventListener('click', () => closeTopicsDrawer());
+  }
+
+  document.addEventListener('click', (e) => {
+    if (els.topicsDrawer && !els.topicsDrawer.hidden && els.moduleNav && !els.moduleNav.contains(e.target)) {
+      closeTopicsDrawer();
+    }
   });
 
   els.btnUnwatchedOnly.addEventListener('click', () => {
@@ -1013,6 +1140,7 @@
     updateProgressUI();
     updateTheaterWatchedButton();
     if (activeVideoId) renderTheaterQueue(VIDEO_BY_ID.get(activeVideoId));
+    renderModuleTabs();
     renderCatalog();
   });
 
@@ -1076,7 +1204,9 @@
     }
 
     if (e.key === 'Escape') {
-      if (inInput) {
+      if (els.topicsDrawer && !els.topicsDrawer.hidden) {
+        closeTopicsDrawer();
+      } else if (inInput) {
         els.searchInput.blur();
       } else if (activeVideoId) {
         closeTheater(true);

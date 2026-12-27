@@ -75,14 +75,51 @@
     </div>
   </header>
 
-  <nav class="module-nav" aria-label="Course modules">
+  <nav class="module-nav" id="module-nav" aria-label="Course modules">
     <div class="container module-nav-inner">
-      <div class="module-tabs" id="module-tabs" role="tablist"></div>
-      <div class="module-nav-tools">
-        <button type="button" class="filter-chip" id="btn-unwatched-only" aria-pressed="false">
-          <span class="filter-dot" aria-hidden="true"></span>
-          <span>Unwatched</span>
-        </button>
+      <div class="filter-primary-row">
+        <div class="filter-primary-left">
+          <div class="view-segment" id="view-segment" role="tablist" aria-label="Course view"></div>
+          <button
+            type="button"
+            class="topics-trigger"
+            id="btn-topics-menu"
+            aria-expanded="false"
+            aria-controls="topics-drawer">
+            <span class="topics-trigger-badge" id="topics-trigger-badge" hidden></span>
+            <span class="topics-trigger-label" id="topics-trigger-label">Topics</span>
+            <svg class="topics-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="module-nav-tools">
+          <button type="button" class="filter-chip" id="btn-unwatched-only" aria-pressed="false">
+            <span class="filter-dot" aria-hidden="true"></span>
+            <span>Unwatched</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="module-code-strip-wrap">
+        <div class="module-tabs" id="module-tabs" role="tablist" aria-label="Jump to module"></div>
+      </div>
+    </div>
+
+    <div class="topics-drawer" id="topics-drawer" hidden>
+      <div class="container topics-drawer-inner">
+        <div class="topics-drawer-head">
+          <div class="topics-drawer-heading">
+            <span class="topics-drawer-title">Browse by Topic</span>
+            <span class="topics-drawer-hint" id="topics-drawer-hint"></span>
+          </div>
+          <button type="button" class="topics-drawer-close" id="btn-close-topics" aria-label="Close topics menu">
+            <span>Close</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="topics-grid" id="topics-grid"></div>
       </div>
     </div>
   </nav>
