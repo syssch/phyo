@@ -709,18 +709,81 @@ window.PHYO_DATA = {
         "student": "https://drive.google.com/file/d/14yhe1KNTe7FodFtdUDgkFdZp_dS4igSY/view",
         "teacher": "https://drive.google.com/file/d/1FuqSsj-HOLsmXOcyLuaOTCyQN295DV2w/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLKSIrEdQTOf8",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLKSIrEdQTOf8",
       "code": "PA10",
       "track": "physics",
       "title": "Momentum II",
+      "fullTitle": "PA10 Momentum II",
+      "summary": "Two-dimensional collisions, equal-mass right-angle scattering, centre-of-mass motion in canoes and balloons, the centre-of-mass frame, spring collisions, and multistage rockets.",
+      "totalSeconds": 3625,
+      "videos": [
+        {
+          "id": "weg3ysZU2l4",
+          "ep": 1,
+          "title": "Momentum in two directions",
+          "rawTitle": "PA10 ep01 Momentum in two directions",
+          "duration": "8:24",
+          "seconds": 504
+        },
+        {
+          "id": "REdS3I5JggM",
+          "ep": 2,
+          "title": "The right angle rule",
+          "rawTitle": "PA10 ep02 The right angle rule",
+          "duration": "8:04",
+          "seconds": 484
+        },
+        {
+          "id": "oLd6sZApZek",
+          "ep": 3,
+          "title": "Walking in a canoe",
+          "rawTitle": "PA10 ep03 Walking in a canoe",
+          "duration": "9:02",
+          "seconds": 542
+        },
+        {
+          "id": "JRYnEWomWh4",
+          "ep": 4,
+          "title": "Throwing from a balloon",
+          "rawTitle": "PA10 ep04 Throwing from a balloon",
+          "duration": "9:10",
+          "seconds": 550
+        },
+        {
+          "id": "-HR-072Ole0",
+          "ep": 5,
+          "title": "Riding with the centre of mass",
+          "rawTitle": "PA10 ep05 Riding with the centre of mass",
+          "duration": "8:20",
+          "seconds": 500
+        },
+        {
+          "id": "fwyXMUDuNV8",
+          "ep": 6,
+          "title": "Colliding through a spring",
+          "rawTitle": "PA10 ep06 Colliding through a spring",
+          "duration": "8:36",
+          "seconds": 516
+        },
+        {
+          "id": "6IR-XQApwlc",
+          "ep": 7,
+          "title": "One stage at a time",
+          "rawTitle": "PA10 ep07 One stage at a time",
+          "duration": "8:49",
+          "seconds": 529
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1wJ8ytCIIRPW92oG9FjwF-zWgqEH5siiX/view",
         "teacher": "https://drive.google.com/file/d/1mO_G1WqCAahBnpM-jh_kiavkU5Bk_1DK/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA11",
       "track": "physics",
