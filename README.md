@@ -24,6 +24,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA13` | Circular Motion | 7 | [PLaNQsqqvq8es](https://www.youtube.com/playlist?list=PLaNQsqqvq8es) |
 | `PA14` | Gravitation I | 7 | [PLVzhjUzNWNTk](https://www.youtube.com/playlist?list=PLVzhjUzNWNTk) |
 | `PA15` | Gravitation II | 7 | [PLekWR5lki5eo](https://www.youtube.com/playlist?list=PLekWR5lki5eo) |
+| `PA16` | SHM I | 7 | [PLJN07u8VbXr0](https://www.youtube.com/playlist?list=PLJN07u8VbXr0) |
 
 ## Features
 

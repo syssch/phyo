@@ -2,7 +2,7 @@
   "siteTitle": "PhO · Physics Olympiad",
   "instructor": "張仕 Mr. Cheung Shi",
   "school": "Sing Yin Secondary School",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-31",
   "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
   "modules": [
     {
@@ -1140,18 +1140,81 @@
         "student": "https://drive.google.com/file/d/10_j7hgQnVW0FGvB8W8SAiuRs1K5BaKx4/view",
         "teacher": "https://drive.google.com/file/d/1aGXgpau1P8tWUmqHs-MJVvl0fegFJfHy/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLJN07u8VbXr0",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLJN07u8VbXr0",
       "code": "PA16",
       "track": "physics",
       "title": "SHM I",
+      "fullTitle": "PA16 SHM I",
+      "summary": "Reference circle and SHM, velocity and acceleration in SHM, phase angle and timing, spring–mass period, vertical springs, losing contact on an oscillating platform, and springs in series and parallel.",
+      "totalSeconds": 3657,
+      "videos": [
+        {
+          "id": "FTl3WGwbrUA",
+          "ep": 1,
+          "title": "The shadow of a circle",
+          "rawTitle": "PA16 ep01 The shadow of a circle",
+          "duration": "8:30",
+          "seconds": 510
+        },
+        {
+          "id": "qKTNTFm9VTE",
+          "ep": 2,
+          "title": "Fast in the middle",
+          "rawTitle": "PA16 ep02 Fast in the middle",
+          "duration": "9:34",
+          "seconds": 574
+        },
+        {
+          "id": "NnlcSfaDTSo",
+          "ep": 3,
+          "title": "Telling time by angle",
+          "rawTitle": "PA16 ep03 Telling time by angle",
+          "duration": "9:01",
+          "seconds": 541
+        },
+        {
+          "id": "6FcoNfaa8Ps",
+          "ep": 4,
+          "title": "Why springs keep time",
+          "rawTitle": "PA16 ep04 Why springs keep time",
+          "duration": "7:59",
+          "seconds": 479
+        },
+        {
+          "id": "B9gOmzvX7m0",
+          "ep": 5,
+          "title": "Hanging makes no difference",
+          "rawTitle": "PA16 ep05 Hanging makes no difference",
+          "duration": "9:04",
+          "seconds": 544
+        },
+        {
+          "id": "Du21kw5PZdc",
+          "ep": 6,
+          "title": "Shaken loose",
+          "rawTitle": "PA16 ep06 Shaken loose",
+          "duration": "8:48",
+          "seconds": 528
+        },
+        {
+          "id": "zhSWOdesb88",
+          "ep": 7,
+          "title": "Two springs one rhythm",
+          "rawTitle": "PA16 ep07 Two springs one rhythm",
+          "duration": "8:01",
+          "seconds": 481
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/1WY2pSvWsxUhggODH2sMqFNS7-pxjrxXm/view",
         "teacher": "https://drive.google.com/file/d/1JDLSXJefXPYaIBAJ4-faXy27ar-lGL8M/view"
       }
-    },
+    }
+  ],
+  "extraNotes": [
     {
       "code": "PA17",
       "track": "physics",

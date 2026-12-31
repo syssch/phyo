@@ -162,19 +162,20 @@
         "student": "https://drive.google.com/file/d/10_j7hgQnVW0FGvB8W8SAiuRs1K5BaKx4/view",
         "teacher": "https://drive.google.com/file/d/1aGXgpau1P8tWUmqHs-MJVvl0fegFJfHy/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLJN07u8VbXr0",
       "code": "PA16",
       "track": "physics",
-      "title": "SHM I",
+      "summary": "Reference circle and SHM, velocity and acceleration in SHM, phase angle and timing, spring–mass period, vertical springs, losing contact on an oscillating platform, and springs in series and parallel.",
       "notes": {
         "student": "https://drive.google.com/file/d/1WY2pSvWsxUhggODH2sMqFNS7-pxjrxXm/view",
         "teacher": "https://drive.google.com/file/d/1JDLSXJefXPYaIBAJ4-faXy27ar-lGL8M/view"
       }
-    },
+    }
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": [
     {
       "code": "PA17",
       "track": "physics",
