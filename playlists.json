@@ -172,18 +172,18 @@
         "student": "https://drive.google.com/file/d/1WY2pSvWsxUhggODH2sMqFNS7-pxjrxXm/view",
         "teacher": "https://drive.google.com/file/d/1JDLSXJefXPYaIBAJ4-faXy27ar-lGL8M/view"
       }
-    }
-  ],
-  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
-  "extraNotes": [
+    },
     {
+      "id": "PLd-Unu68k1OQ",
       "code": "PA17",
       "track": "physics",
-      "title": "SHM II",
+      "summary": "The simple pendulum, pendulums in accelerating lifts, energy in SHM, reading SHM graphs, oscillating liquid columns, two-body oscillators and reduced mass, dimensional analysis, and the tunnel through the Earth.",
       "notes": {
         "student": "https://drive.google.com/file/d/18xcdMDA7iBlbNQb9WEUizfl7SIKCYP-u/view",
         "teacher": "https://drive.google.com/file/d/10TZ8xQMUEKJlwqiP8jI4niKhm2lroE5E/view"
       }
     }
-  ]
+  ],
+  "notesFolderUrl": "https://drive.google.com/drive/folders/1PkneB1or7MnUMZ5YJ09djbeI3I7MLlSF?usp=sharing",
+  "extraNotes": []
 }

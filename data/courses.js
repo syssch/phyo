@@ -1213,17 +1213,87 @@ window.PHYO_DATA = {
         "student": "https://drive.google.com/file/d/1WY2pSvWsxUhggODH2sMqFNS7-pxjrxXm/view",
         "teacher": "https://drive.google.com/file/d/1JDLSXJefXPYaIBAJ4-faXy27ar-lGL8M/view"
       }
-    }
-  ],
-  "extraNotes": [
+    },
     {
+      "playlistId": "PLd-Unu68k1OQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLd-Unu68k1OQ",
       "code": "PA17",
       "track": "physics",
       "title": "SHM II",
+      "fullTitle": "PA17 SHM II",
+      "summary": "The simple pendulum, pendulums in accelerating lifts, energy in SHM, reading SHM graphs, oscillating liquid columns, two-body oscillators and reduced mass, dimensional analysis, and the tunnel through the Earth.",
+      "totalSeconds": 4133,
+      "videos": [
+        {
+          "id": "sk0SSwHvH_E",
+          "ep": 1,
+          "title": "The clock on a string",
+          "rawTitle": "PA17 ep01 The clock on a string",
+          "duration": "7:48",
+          "seconds": 468
+        },
+        {
+          "id": "X_5Re0t4Tbs",
+          "ep": 2,
+          "title": "A pendulum in a lift",
+          "rawTitle": "PA17 ep02 A pendulum in a lift",
+          "duration": "8:03",
+          "seconds": 483
+        },
+        {
+          "id": "OFa5OyTGl_4",
+          "ep": 3,
+          "title": "Where the energy goes",
+          "rawTitle": "PA17 ep03 Where the energy goes",
+          "duration": "8:18",
+          "seconds": 498
+        },
+        {
+          "id": "XifmKw4oqlI",
+          "ep": 4,
+          "title": "Reading the rhythm",
+          "rawTitle": "PA17 ep04 Reading the rhythm",
+          "duration": "8:57",
+          "seconds": 537
+        },
+        {
+          "id": "uVi-CtQnipg",
+          "ep": 5,
+          "title": "Water that swings",
+          "rawTitle": "PA17 ep05 Water that swings",
+          "duration": "8:49",
+          "seconds": 529
+        },
+        {
+          "id": "vpkZCKNaOqk",
+          "ep": 6,
+          "title": "Two bodies one rhythm",
+          "rawTitle": "PA17 ep06 Two bodies one rhythm",
+          "duration": "8:29",
+          "seconds": 509
+        },
+        {
+          "id": "hSSzpMx_BHQ",
+          "ep": 7,
+          "title": "What the units know",
+          "rawTitle": "PA17 ep07 What the units know",
+          "duration": "8:56",
+          "seconds": 536
+        },
+        {
+          "id": "lejCRyyV6K8",
+          "ep": 8,
+          "title": "A hole through the Earth",
+          "rawTitle": "PA17 ep08 A hole through the Earth",
+          "duration": "9:33",
+          "seconds": 573
+        }
+      ],
       "notes": {
         "student": "https://drive.google.com/file/d/18xcdMDA7iBlbNQb9WEUizfl7SIKCYP-u/view",
         "teacher": "https://drive.google.com/file/d/10TZ8xQMUEKJlwqiP8jI4niKhm2lroE5E/view"
       }
     }
-  ]
+  ],
+  "extraNotes": []
 };

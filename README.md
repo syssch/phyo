@@ -25,6 +25,7 @@ A structured video course website for Sing Yin Secondary School's Physics Olympi
 | `PA14` | Gravitation I | 7 | [PLVzhjUzNWNTk](https://www.youtube.com/playlist?list=PLVzhjUzNWNTk) |
 | `PA15` | Gravitation II | 7 | [PLekWR5lki5eo](https://www.youtube.com/playlist?list=PLekWR5lki5eo) |
 | `PA16` | SHM I | 7 | [PLJN07u8VbXr0](https://www.youtube.com/playlist?list=PLJN07u8VbXr0) |
+| `PA17` | SHM II | 8 | [PLd-Unu68k1OQ](https://www.youtube.com/playlist?list=PLd-Unu68k1OQ) |
 
 ## Features
 
