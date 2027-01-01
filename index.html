@@ -18,30 +18,45 @@
   <a class="skip-link" href="#main-content">Skip to lessons</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="header-top">
-        <a href="./" class="brand" id="brand-home" aria-label="PhO Physics Olympiad Home">
-          <img src="favicon.svg" alt="" width="44" height="44" class="brand-icon">
-          <div class="brand-text">
-            <span class="brand-eyebrow">Sing Yin Secondary School · 張仕 Mr. Cheung Shi</span>
-            <h1 class="brand-title">Physics Olympiad</h1>
-          </div>
-        </a>
+    <svg class="hero-ornament" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <circle cx="200" cy="200" r="168" stroke="#93C5FD" stroke-width="1.2"/>
+      <ellipse cx="200" cy="200" rx="168" ry="66" stroke="#93C5FD" stroke-width="1.4" transform="rotate(32 200 200)"/>
+      <ellipse cx="200" cy="200" rx="168" ry="66" stroke="#93C5FD" stroke-width="1.4" transform="rotate(-32 200 200)"/>
+      <circle cx="200" cy="200" r="10" fill="#FBBF24"/>
+      <circle cx="342" cy="112" r="5" fill="#FFFFFF"/>
+    </svg>
 
-        <div class="header-links">
-          <a href="https://syssch.github.io/physim/" class="header-link" target="_blank" rel="noopener noreferrer">
-            <span>PhySim</span>
-            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
-          </a>
+    <nav class="platform-bar" aria-label="SYSS Physics platforms">
+      <div class="container platform-bar-inner">
+        <span class="platform-bar-label">SYSS Physics</span>
+        <div class="platform-links">
+          <a class="platform-link" href="https://syssch.github.io/">Home</a>
+          <a class="platform-link" href="https://syssch.github.io/physics/">Physics Practice</a>
+          <a class="platform-link" href="https://syssch.github.io/physim/">PhySim</a>
+          <a class="platform-link is-active" href="https://syssch.github.io/phyo/" aria-current="page">PhO</a>
+          <a class="platform-link" href="https://syssch.github.io/ioaa/">IOAA</a>
         </div>
       </div>
+    </nav>
 
+    <div class="container header-inner">
       <div class="header-body">
         <div class="header-copy">
+          <a href="./" class="brand" id="brand-home" aria-label="PhO Physics Olympiad Home">
+            <img src="favicon.svg" alt="" width="40" height="40" class="brand-icon">
+            <span class="brand-name">PhO <span class="brand-path">/phyo/</span></span>
+          </a>
+
+          <p class="hero-eyebrow">Sing Yin Secondary School · 張仕 Mr. Cheung Shi</p>
+          <h1 class="hero-title">Physics Olympiad Video Series</h1>
           <p class="hero-desc">
             A structured video course for Physics Olympiad fundamentals — from mathematical tools and vectors to relative velocity, statics, friction, and Newtonian dynamics.
           </p>
           <div class="hero-stats" id="hero-stats" aria-label="Course overview"></div>
+          <a class="hero-cta" href="#main-content">
+            <span>Browse all lessons</span>
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
 
         <div class="header-actions">
@@ -222,14 +237,16 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>PhO · Physics Olympiad Video Series</strong>
-        <span>Sing Yin Secondary School · 張仕 Mr. Cheung Shi</span>
-      </div>
-      <div class="footer-meta">
+      <div class="footer-top">
+        <p class="footer-brand">SYSS Physics · Sing Yin Secondary School · 張仕 Mr. Cheung Shi</p>
         <span class="kbd-hints">Shortcuts: <kbd>/</kbd> search · <kbd>←</kbd><kbd>→</kbd> prev/next · <kbd>Esc</kbd> close player</span>
-        <a href="https://syssch.github.io/physim/" target="_blank" rel="noopener noreferrer">PhySim Interactive Simulations ↗</a>
       </div>
+      <nav class="footer-links" aria-label="Other SYSS Physics platforms">
+        <a href="https://syssch.github.io/">Home</a>
+        <a href="https://syssch.github.io/physics/">Physics Practice</a>
+        <a href="https://syssch.github.io/physim/">PhySim</a>
+        <a href="https://syssch.github.io/ioaa/">IOAA Video Course</a>
+      </nav>
     </div>
   </footer>
 
