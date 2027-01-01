@@ -2405,11 +2405,11 @@ a {
   .syss-footer { display: none; }
 }
 
-/* Bottom bar: school name only */
+/* Bottom bar: same brand style as top bar, centred */
 .syss-footer {
-  color: #cbd5e1;
-  font-size: 13px;
-  font-weight: 600;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
 }
 .syss-footer-inner {
   justify-content: center;
