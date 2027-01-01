@@ -2404,3 +2404,17 @@ a {
 @media print {
   .syss-footer { display: none; }
 }
+
+/* Bottom bar: school name only */
+.syss-footer {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+.syss-footer-inner {
+  justify-content: center;
+  padding: 0 20px;
+}
+@media (max-width: 640px) {
+  .syss-footer-inner { justify-content: center; padding: 0 12px; }
+}
