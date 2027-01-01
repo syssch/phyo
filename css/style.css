@@ -2373,3 +2373,34 @@ a {
   .hero-banner .header-body { grid-template-columns: 1fr; }
   .hero-banner .hero-ornament { width: 300px; height: 300px; opacity: 0.14; }
 }
+
+/* ---------- Canonical SYSS Physics bottom bar (same style as top bar) ---------- */
+.syss-footer {
+  margin-top: auto;
+  background: #0b1b3a;
+  border-top: 1px solid rgba(147, 197, 253, 0.24);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.syss-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .syss-footer-inner { padding: 0 12px; gap: 8px; flex-wrap: nowrap; }
+  .syss-footer .syss-bar-brand { font-size: 13px; gap: 7px; }
+  .syss-footer .syss-bar-dot { width: 8px; height: 8px; }
+  .syss-footer .syss-bar-links { min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .syss-footer .syss-bar-links::-webkit-scrollbar { display: none; }
+  .syss-footer .syss-bar-link { padding: 5px 9px; font-size: 12px; }
+}
+@media print {
+  .syss-footer { display: none; }
+}
