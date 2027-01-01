@@ -2195,10 +2195,12 @@ a {
   color: #fde68a;
 }
 @media (max-width: 640px) {
-  .syss-bar-inner { padding: 8px 14px; gap: 6px; }
-  .syss-bar-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .syss-bar-inner { padding: 0 12px; gap: 8px; flex-wrap: nowrap; }
+  .syss-bar-brand { font-size: 13px; gap: 7px; }
+  .syss-bar-dot { width: 8px; height: 8px; }
+  .syss-bar-links { min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .syss-bar-links::-webkit-scrollbar { display: none; }
-  .syss-bar-link { padding: 5px 10px; font-size: 12.5px; }
+  .syss-bar-link { padding: 5px 9px; font-size: 12px; }
 }
 @media print {
   .syss-bar { display: none; }
