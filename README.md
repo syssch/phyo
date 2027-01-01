@@ -2,7 +2,7 @@
 
 Live site: **https://syssch.github.io/phyo/**
 
-A structured video course website for Sing Yin Secondary School's Physics Olympiad series by 張仕 Mr. Cheung Shi.
+A structured video course website for Sing Yin Secondary School's Physics Olympiad series .
 
 ## Included Playlists
 
