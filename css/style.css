@@ -66,7 +66,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 106px;
+  scroll-padding-top: 160px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -153,64 +153,6 @@ a {
   height: 440px;
   pointer-events: none;
   opacity: 0.16;
-}
-
-/* Shared five-platform bar */
-.platform-bar {
-  position: relative;
-  z-index: 1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.platform-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 44px;
-  padding-block: 6px;
-}
-
-.platform-bar-label {
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #e2e8f0;
-  white-space: nowrap;
-}
-
-.platform-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.platform-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  color: #cbd5e1;
-  font-size: 12.5px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.platform-link:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-
-.platform-link.is-active {
-  background: rgba(251, 191, 36, 0.15);
-  border-color: rgba(251, 191, 36, 0.42);
-  color: var(--gold);
 }
 
 .header-inner {
@@ -494,7 +436,7 @@ a {
 
 .module-nav {
   position: sticky;
-  top: 0;
+  top: 52px;
   z-index: 25;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
@@ -943,6 +885,7 @@ a {
   background: var(--bg-theater);
   color: var(--ink-inverse);
   border-bottom: 1px solid #1e293b;
+  scroll-margin-top: 164px;
 }
 
 .theater-inner {
@@ -1924,24 +1867,6 @@ a {
     padding-inline: 16px;
   }
 
-  .platform-bar-label {
-    display: none;
-  }
-
-  .platform-bar-inner {
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .platform-bar-inner::-webkit-scrollbar {
-    display: none;
-  }
-
-  .platform-links {
-    flex-wrap: nowrap;
-  }
-
   .header-body {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -2196,4 +2121,85 @@ a {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Canonical SYSS Physics top bar (identical on all five sites) ---------- */
+.syss-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0b1b3a;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.syss-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.syss-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.syss-bar-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+  flex-shrink: 0;
+}
+.syss-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.syss-bar-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.syss-bar-link:hover,
+.syss-bar-link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  outline: none;
+}
+.syss-bar-link.is-active {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+@media (max-width: 640px) {
+  .syss-bar-inner { padding: 8px 14px; gap: 6px; }
+  .syss-bar-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .syss-bar-links::-webkit-scrollbar { display: none; }
+  .syss-bar-link { padding: 5px 10px; font-size: 12.5px; }
+}
+@media print {
+  .syss-bar { display: none; }
 }
