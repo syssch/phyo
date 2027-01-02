@@ -2426,11 +2426,17 @@ a {
   border-top: 1px solid var(--border-light);
 }
 
+@media (min-width: 1025px) {
+  .reference-section .notes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .reference-section .book-cover {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
+  height: 250px;
   padding: 14px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-light);
